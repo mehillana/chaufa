@@ -1,0 +1,17 @@
+/=== WAREHOUSE INVENTORY CONTROL ===
+:createtable ID,Item,Quantity,Status
+:insertrow 101,Storage_Rack,12,Available
+:insertrow 102,Network_Cable,150,Available
+:insertrow 103,Server_Unit,2,Low_Stock
+
+:log Initialized inventory table with (:countrows) records.
+
+/Current Inventory Output:
+:showtable
+
+:printspace
+/Filtering Low Stock Items:
+:filtertable Status == Low_Stock
+
+:printspace
+:endprogram

@@ -1,0 +1,18 @@
+/=== BATCH METRICS PROCESSING ===
+:printspace
+
+:createlist batch_data
+:addtolist batch_data 120
+:addtolist batch_data 240
+:addtolist batch_data 360
+
+/Total processed entries: (:countlist batch_data)
+/Combined batch sum: (:sumlist batch_data)
+
+:log Processed (:countlist batch_data) batch records with total sum (:sumlist batch_data)
+
+:printspace
+/Session Event Log:
+:showlog
+
+:endprogram

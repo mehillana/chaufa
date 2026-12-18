@@ -1,0 +1,26 @@
+/=== USER REGISTRATION SYSTEM ===
+:printspace
+
+/Enter full name:
+:inserttext
+:saveinfo
+:savevar name
+
+/Enter department:
+:inserttext
+:saveinfo
+:savevar dept
+
+:log User (:loadvar name) registered in department (:loadvar dept)
+:printline
+
+/Registration Summary:
+/Name: (:loadvar name)
+/Department: (:loadvar dept)
+/Registered On: (:getdate) at (:gettime)
+
+:printspace
+/Audit Log:
+:showlog
+
+:endprogram
