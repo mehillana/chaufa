@@ -29,6 +29,12 @@ On Windows you can use `py` instead of `python3`:
 py chaufa.py my_script.cha
 ```
 
+Run it without a file to open the **interactive console**, where every line runs as soon as you press Enter. Type `:help` to list the functions, `:help addtolist` to explain one, and `:exit` to leave.
+
+```bash
+python3 chaufa.py
+```
+
 Other options:
 
 ```bash

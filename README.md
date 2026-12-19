@@ -41,6 +41,12 @@ The system operates line-by-line using a single-character prefix system:
 
 Execution requires Python 3.x installed on the system.
 
+To open the interactive console (type `:help` inside it):
+
+```bash
+py chaufa.py
+```
+
 To run a `.cha` file:
 
 ```bash

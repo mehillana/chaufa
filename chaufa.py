@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Chaufa — intèrpret del llenguatge Chaufa (.cha).
 
-Ús:  python3 chaufa.py fitxer.cha
+Ús:  python3 chaufa.py fitxer.cha     executa un programa
+     python3 chaufa.py                mode interactiu (escriu :help)
 
 Regles bàsiques
   /text          mostra text per pantalla (admet interpolació: (:funcio args))
@@ -18,7 +19,7 @@ import os
 import re
 import sys
 
-VERSIO = "1.1.0"
+VERSIO = "1.2.0"
 
 
 class ChaufaError(Exception):
@@ -424,9 +425,189 @@ class ChaufaInterpreter:
         return None
 
 
+
+# Ajuda integrada del mode interactiu (generada a partir de FUNCTIONS.md)
+AJUDA = [
+    ('Entrada, sortida i pantalla', [
+        ('/', 'Mostra text a la pantalla del terminal', '/Display this message'),
+        (':inserttext', "Demana a l'usuari que escrigui un text", ':inserttext'),
+        (':saveinfo', "Desa l'últim valor escrit o calculat a la memòria temporal", '/Value: (:saveinfo)'),
+        (':clearscreen', 'Neteja la pantalla del terminal', ':clearscreen'),
+        (':printline', 'Dibuixa una línia horitzontal de separació', ':printline'),
+        (':pause', "Atura l'execució fins que es prem una tecla", ':pause'),
+        (':asknumber', "Demana un número a l'usuari", ':asknumber'),
+        (':askdate', 'Demana una data', ':askdate'),
+        (':confirm', 'Demana una confirmació de sí o no', ':confirm Are you sure?'),
+        (':printspace', 'Escriu una línia en blanc', ':printspace'),
+    ]),
+    ('Memòria i variables', [
+        (':savevar', 'Guarda el valor de la memòria temporal en una variable amb nom', ':savevar variable_name'),
+        (':loadvar', "Recupera el valor d'una variable", '(:loadvar variable_name)'),
+        (':deletevar', 'Esborra una variable de la memòria', ':deletevar variable_name'),
+        (':showallvars', 'Mostra totes les variables i el seu contingut', ':showallvars'),
+        (':clearallvars', 'Esborra totes les variables', ':clearallvars'),
+        (':copyvar', "Copia el valor d'una variable en una de nova", ':copyvar target_var source_var'),
+        (':renvar', "Canvia el nom d'una variable", ':renvar new_key old_key'),
+        (':checkvar', 'Comprova si existeix una variable', ':checkvar key'),
+        (':countvars', 'Retorna quantes variables hi ha guardades', '(:countvars)'),
+        (':lockvar', 'Bloqueja una variable perquè només es pugui llegir', ':lockvar key'),
+        (':unlockvar', 'Desbloqueja una variable', ':unlockvar key'),
+        (':exportvars', 'Exporta les variables a un fitxer de text', ':exportvars'),
+    ]),
+    ('Llistes', [
+        (':createlist', 'Crea una llista buida', ':createlist list_name'),
+        (':addtolist', "Afegeix un valor al final d'una llista", ':addtolist list_name value'),
+        (':removefromlist', "Treu un element d'una llista per la seva posició", ':removefromlist list_name 0'),
+        (':getfromlist', "Obté un element d'una llista per la seva posició", '(:getfromlist list_name 0)'),
+        (':countlist', 'Retorna quants elements té una llista', '(:countlist list_name)'),
+        (':showlist', "Mostra tots els elements d'una llista", ':showlist list_name'),
+        (':sortlist', 'Ordena la llista de més petit a més gran', ':sortlist list_name'),
+        (':clearlist', 'Buida una llista', ':clearlist list_name'),
+        (':searchlist', "Cerca un terme dins d'una llista", ':searchlist list_name term'),
+        (':joinlist', "Uneix els elements d'una llista amb un separador", ':joinlist list_name ,'),
+        (':reverse', "Inverteix l'ordre d'una llista", ':reverse list_name'),
+        (':poplist', "Treu i retorna l'últim element d'una llista", '(:poplist list_name)'),
+        (':duplicatelist', 'Duplica una llista amb un nom nou', ':duplicatelist target source'),
+    ]),
+    ('Taules', [
+        (':createtable', "Defineix les columnes d'una taula", ':createtable Name,Age,Role'),
+        (':insertrow', 'Afegeix una fila de dades separades per comes', ':insertrow Alice,28,Admin'),
+        (':deleterow', 'Esborra una fila per la seva posició (comença per 0)', ':deleterow 0'),
+        (':showtable', 'Mostra la taula ben formatada al terminal', ':showtable'),
+        (':filtertable', 'Mostra les files que compleixen una condició', ':filtertable Age > 20'),
+        (':countrows', 'Retorna quantes files té la taula', '(:countrows)'),
+        (':getcell', 'Obté una cel·la per fila i columna', '(:getcell 0 Name)'),
+        (':updatecell', "Canvia el valor d'una cel·la per fila i columna", ':updatecell 0 Age 29'),
+        (':cleartable', 'Buida la taula, columnes incloses', ':cleartable'),
+        (':exporttable', 'Exporta la taula a un fitxer CSV', ':exporttable'),
+    ]),
+    ('Text', [
+        (':uppercase', 'Passa un text a majúscules', ':uppercase text'),
+        (':lowercase', 'Passa un text a minúscules', ':lowercase text'),
+        (':len', 'Retorna quants caràcters té un text', '(:len text)'),
+        (':trim', 'Treu els espais del principi i del final', ':trim text'),
+        (':replace', 'Substitueix un fragment de text per un altre', ':replace target_var old new'),
+        (':substring', "Extreu un tros de text a partir d'una posició i una llargada", '(:substring text 0 5)'),
+        (':concat', 'Uneix dos textos', ':concat str1 str2'),
+        (':contains', 'Comprova si un text conté un fragment', ':contains text query'),
+        (':split', 'Divideix un text en una llista amb un separador', ':split text ,'),
+        (':capitalize', 'Posa en majúscula la primera lletra', ':capitalize text'),
+        (':repeattext', 'Repeteix un text N vegades', ':repeattext text 3'),
+        (':padleft', "Omple un text per l'esquerra fins a una llargada", ':padleft text 10 0'),
+    ]),
+    ('Aritmètica', [
+        (':math1x1', 'Fa una comprovació interna del càlcul', '(:math1x1)'),
+        (':add', 'Suma dos números', ':add 10 5'),
+        (':sub', 'Resta el segon número del primer', ':sub 10 5'),
+        (':mult', 'Multiplica dos números', ':mult 4 5'),
+        (':div', 'Divideix el primer número pel segon', ':div 20 4'),
+        (':mod', "Calcula el residu d'una divisió", ':mod 10 3'),
+        (':round', "Arrodoneix un decimal a l'enter més proper", ':round 4.7'),
+        (':max', 'Retorna el valor més gran', ':max 12 45'),
+        (':min', 'Retorna el valor més petit', ':min 12 45'),
+        (':sumlist', "Suma tots els números d'una llista", '(:sumlist list_name)'),
+    ]),
+    ('Data, hora i registre', [
+        (':gettime', "Retorna l'hora actual (HH:MM:SS)", '(:gettime)'),
+        (':getdate', 'Retorna la data actual (DD/MM/AAAA)', '(:getdate)'),
+        (':getyear', "Retorna l'any actual", '(:getyear)'),
+        (':getmonth', 'Retorna el número del mes actual', '(:getmonth)'),
+        (':getday', 'Retorna el dia del mes', '(:getday)'),
+        (':log', 'Afegeix una entrada amb hora al registre de la sessió', ':log System check complete'),
+        (':showlog', 'Mostra tot el registre de la sessió', ':showlog'),
+    ]),
+    ('Control del programa', [
+        (':if', 'Obre un bloc condicional', ':if variable == value'),
+        (':else', 'Obre el bloc alternatiu', ':else'),
+        (':endif', 'Tanca el bloc condicional', ':endif'),
+        (':endprogram', 'Acaba el programa', ':endprogram'),
+    ]),
+]
+
+
+def mostra_ajuda(arg, escriu=print):
+    """:help sense res: llista per categories. :help nom: explica una funció."""
+    arg = arg.strip().lstrip(":").lower()
+    if not arg:
+        escriu("Chaufa " + VERSIO + " — mode interactiu")
+        escriu("  /text            mostra un text      :funció arguments   executa una funció")
+        escriu("  (:funció)        dins d'un text, s'hi posa el resultat")
+        escriu("  :help nom        explica una funció (p. ex. :help addtolist)")
+        escriu("  :help paraula    cerca funcions (p. ex. :help llista)")
+        escriu("  :reset           esborra variables, llistes i taula")
+        escriu("  :exit            surt (també :surt o Ctrl+D)")
+        escriu("")
+        for grup, funcions in AJUDA:
+            noms = "  ".join(f for f, _, _ in funcions)
+            escriu(f"{grup}:")
+            escriu("  " + noms)
+        return
+    trobades = []
+    for grup, funcions in AJUDA:
+        for f, desc, ex in funcions:
+            nom = f.lstrip(":")
+            if nom == arg:
+                escriu(f"{f}  ·  {grup}")
+                escriu(f"  {desc}")
+                escriu(f"  Exemple: {ex}")
+                return
+            if arg in nom or arg in desc.lower():
+                trobades.append((f, desc))
+    if trobades:
+        escriu(f"Funcions relacionades amb «{arg}»:")
+        for f, desc in trobades[:12]:
+            escriu(f"  {f:<16} {desc}")
+    else:
+        escriu(f"No conec cap funció «{arg}». Escriu :help per veure-les totes.")
+
+
+def mode_interactiu(entrada=input, sortida=print):
+    """Consola: cada línia s'executa en acabar-la; els blocs :if es tanquen amb :endif."""
+    try:
+        import readline  # noqa: F401  (historial amb les fletxes, si n'hi ha)
+    except ImportError:
+        pass
+    interp = ChaufaInterpreter(entrada=entrada, sortida=sortida)
+    sortida(f"Chaufa {VERSIO} — mode interactiu. Escriu :help per veure què pots fer, o :exit per sortir.")
+    bloc = []
+    nivell = 0
+    while True:
+        try:
+            linia = entrada("...> " if nivell else "cha> ")
+        except (EOFError, KeyboardInterrupt):
+            sortida("")
+            return 0
+        net = linia.strip()
+        ordre = net[1:].strip().split(" ", 1)[0].lower() if net.startswith(":") else ""
+        if not nivell:
+            if ordre in ("exit", "surt", "quit", "endprogram"):
+                return 0
+            if ordre == "help":
+                mostra_ajuda(net[1:].strip()[4:], sortida)
+                continue
+            if ordre == "reset":
+                interp = ChaufaInterpreter(entrada=entrada, sortida=sortida)
+                sortida("Memòria buidada.")
+                continue
+            if net and not net.startswith(("/", ":", "#")):
+                sortida("Cada línia comença amb / (per mostrar text) o amb : (per a una funció). Escriu :help.")
+                continue
+        if ordre == "if":
+            nivell += 1
+        elif ordre == "endif" and nivell:
+            nivell -= 1
+        bloc.append(linia)
+        if nivell == 0:
+            interp.run_lines(bloc)
+            bloc = []
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
-        print("Ús: python3 chaufa.py <fitxer.cha>")
+    if len(sys.argv) < 2 or sys.argv[1] in ("-i", "--interactiu"):
+        return mode_interactiu()
+    if sys.argv[1] in ("-h", "--help"):
+        print("Ús: python3 chaufa.py <fitxer.cha>   executa un programa")
+        print("    python3 chaufa.py                mode interactiu (escriu :help)")
+        print("    python3 chaufa.py --version      mostra la versió")
         return 0
     if sys.argv[1] in ("-v", "--version"):
         print(f"Chaufa {VERSIO}")

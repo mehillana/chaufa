@@ -14,7 +14,7 @@
 <meta property="og:description" content="Un llenguatge senzill per treballar amb dades: sense claus, sense punts i coma, sense cometes." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="./icon-512.png" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaufa", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "1.1.0", "inLanguage": "ca", "description": "Llenguatge de programació minimalista per organitzar, guardar i processar dades des del terminal.", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://mehillana.cat/#etienne", "@type": "Person", "name": "Etienne González Zárate", "alternateName": "mehillana"}, "codeRepository": "https://github.com/mehillana/chaufa"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaufa", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "1.2.0", "inLanguage": "ca", "description": "Llenguatge de programació minimalista per organitzar, guardar i processar dades des del terminal.", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://mehillana.cat/#etienne", "@type": "Person", "name": "Etienne González Zárate", "alternateName": "mehillana"}, "codeRepository": "https://github.com/mehillana/chaufa"}</script>
 <style>
 :root{--bg:#fffaf5;--fg:#1c1917;--muted:#78716c;--acc:#c2410c;--acc2:#7c2d12;--card:#fff;--line:#e7e5e4;--code:#1c1917;--codefg:#fde68a}
 @media (prefers-color-scheme:dark){:root{--bg:#151210;--fg:#f5f5f4;--muted:#a8a29e;--card:#1f1b18;--line:#3a332e;--acc:#fb923c}}
@@ -52,14 +52,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}foote
 </style>
 </head>
 <body>
-<header><div class="bar"><img src="./icon.svg" alt="" /><b>Chaufa</b><nav><a href="#comencar">Començar</a><a href="#sintaxi">Sintaxi</a><a href="#exemples">Exemples</a><a href="#funcions">Funcions</a><a href="https://github.com/mehillana/chaufa">Codi</a></nav></div></header>
+<header><div class="bar"><img src="./icon.svg" alt="" /><b>Chaufa</b><nav><a href="#comencar">Començar</a><a href="#interactiu">Consola</a><a href="#sintaxi">Sintaxi</a><a href="#exemples">Exemples</a><a href="#funcions">Funcions</a><a href="https://github.com/mehillana/chaufa">Codi</a></nav></div></header>
 <main>
 <section class="hero">
 <div>
 <h1>Programar dades, <span>sense soroll.</span></h1>
 <p>Chaufa és un llenguatge minimalista per organitzar, guardar i processar dades des del terminal. Sense funció principal, sense imports, sense punts i coma ni cometes: cada línia diu què fa amb un sol caràcter.</p>
 <div class="btns"><a class="btn" href="https://raw.githubusercontent.com/mehillana/chaufa/main/chaufa.py" download>Descarrega chaufa.py</a><a class="btn alt" href="#funcions">Veure les 78 funcions</a></div>
-<p style="font-size:.9rem;margin-top:1rem">Versió 1.1.0 · Llicència MIT · Només cal Python 3.8 o més nou</p>
+<p style="font-size:.9rem;margin-top:1rem">Versió 1.2.0 · Llicència MIT · Només cal Python 3.8 o més nou</p>
 </div>
 <pre aria-label="Exemple de Chaufa"><span class="c"># hola.cha</span>
 <span class="p">/</span>Com et dius?
@@ -84,6 +84,24 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}foote
 cd chaufa
 python3 chaufa.py examples/inventory.cha</pre>
 <p>A Windows pots fer servir <code>py</code> en lloc de <code>python3</code>. També hi ha <code>--version</code> i <code>--help</code>.</p>
+</section>
+
+<section id="interactiu">
+<h2>Mode interactiu</h2>
+<p>Si executes <code>chaufa.py</code> sense cap fitxer, s’obre una consola on cada línia s’executa en prémer Enter. És la manera més ràpida d’aprendre i de provar idees.</p>
+<pre>$ python3 chaufa.py
+Chaufa 1.2.0 — mode interactiu. Escriu :help per veure què pots fer, o :exit per sortir.
+<span class="p">cha&gt;</span> <span class="f">:createlist</span> fruites
+<span class="p">cha&gt;</span> <span class="f">:addtolist</span> fruites poma
+<span class="p">cha&gt;</span> /Tinc (<span class="f">:countlist</span> fruites) fruita
+Tinc 1 fruita
+<span class="p">cha&gt;</span> <span class="f">:help</span> llista
+Funcions relacionades amb «llista»: …</pre>
+<ul>
+<li><code>:help</code> mostra totes les funcions per categories; <code>:help nom</code> n’explica una amb un exemple; <code>:help paraula</code> en cerca.</li>
+<li>Els blocs <code>:if</code> … <code>:endif</code> es poden escriure en diverses línies: la consola espera fins que el tanques.</li>
+<li><code>:reset</code> buida la memòria i <code>:exit</code> (o Ctrl+D) surt. Les fletxes recuperen les línies anteriors.</li>
+</ul>
 </section>
 
 <section id="sintaxi">
