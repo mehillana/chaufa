@@ -1,5 +1,7 @@
 # Chaufa
 
+**Documentació web (en català):** https://chaufa.mehillana.cat · https://mehillana.github.io/chaufa/
+
 Chaufa is a minimalist programming language designed for data organization, storage, retrieval, and processing. It provides a simple syntax that eliminates unnecessary boilerplate code, making it the easiest modern language to learn and use.
 
 Chaufa source files use the `.cha` file extension and are executed using a lightweight Python interpreter.
