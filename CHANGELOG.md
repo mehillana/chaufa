@@ -2,6 +2,18 @@
 
 All notable changes to the Chaufa project will be documented in this file.
 
+## [1.3.0] - 2026-12-20
+
+### Added
+- Catalan names for every function (`:afegeix` = `:addtolist`, `:si` = `:if`, `:fisi` = `:endif`…), with or without accents. Both languages can be mixed in one program.
+- In conditions, `sí` is equivalent to `yes`.
+- `:ajuda`, `:surt` and `:reinicia` in the interactive console; `:help` shows both names.
+- New website: playground, 11-lesson course, searchable reference and 12 bilingual examples.
+- Browser interpreter (`web/chaufa.js`), tested against `chaufa.py` for identical output.
+
+### Fixed
+- A missing argument (e.g. `:add 5`) now reports a clear error with the line number instead of a Python traceback.
+
 ## [1.2.0] - 2026-12-19
 
 ### Added

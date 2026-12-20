@@ -1,6 +1,6 @@
 # Chaufa
 
-**Documentació web (en català):** https://chaufa.mehillana.cat · https://mehillana.github.io/chaufa/
+**Web:** https://chaufa.mehillana.cat · https://mehillana.github.io/chaufa/ — playground, curs, referència i exemples (en català).
 
 Chaufa is a minimalist programming language designed for data organization, storage, retrieval, and processing. It provides a simple syntax that eliminates unnecessary boilerplate code, making it the easiest modern language to learn and use.
 
@@ -22,6 +22,22 @@ Chaufa replaces traditional language complexity with a clean, functional design:
 2. **Predictable Architecture:** Every line clearly signals its purpose using simple single-character prefixes (`/` for visual output, `:` for functions).
 3. **Streamlined Data Pipeline:** Input capture, variable assignment, and string interpolation happen sequentially and naturally without managing data types manually.
 
+## Write it in Catalan or English
+
+Every function has two names. These two programs are identical:
+
+```
+:createlist fruit          :creallista fruita
+:addtolist fruit apple     :afegeix fruita poma
+/(:countlist fruit) items  /(:compta fruita) coses
+```
+
+You can even mix both in the same file. See the Catalan column in [FUNCTIONS.md](FUNCTIONS.md).
+
+## Try it in the browser
+
+The [playground](https://chaufa.mehillana.cat/playground.html) runs a JavaScript port of the interpreter (`web/chaufa.js`) that is tested against `chaufa.py` to produce identical output. It has autocompletion, a memory inspector, shareable links and one-click translation between Catalan and English.
+
 ## Architecture
 
 The system operates line-by-line using a single-character prefix system:
@@ -32,9 +48,12 @@ The system operates line-by-line using a single-character prefix system:
 
 ## File Structure
 
-* `README.md`: Overview and repository guidelines.
-* `functions.md`: Complete documentation of all available Chaufa functions.
-* `examples.md`: Practical examples of Chaufa code.
+* `chaufa.py`: The interpreter (single file, no dependencies).
+* `FUNCTIONS.md`: Complete documentation of all available Chaufa functions, with their Catalan names.
+* `EXAMPLES.md` and `examples/`: Practical examples of Chaufa code (English and Catalan).
+* `index.html`, `apren.html`, `playground.html`, `referencia.html`, `exemples.html`, `descarrega.html`: the website.
+* `web/`: website assets, including `chaufa.js` (browser interpreter) and `contingut.js` (examples and lessons).
+* `fonts/`: Google Sans and Google Sans Code (SIL Open Font License).
 * `LICENSE`: License terms for the repository.
 
 ## Requirements and Execution

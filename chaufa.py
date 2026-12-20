@@ -19,7 +19,7 @@ import os
 import re
 import sys
 
-VERSIO = "1.2.0"
+VERSIO = "1.3.0"
 
 
 class ChaufaError(Exception):
@@ -48,8 +48,47 @@ def fmt(v):
     return str(v)
 
 
+# Noms en català de cada funció (també es poden escriure amb accents).
+ALIES = {
+    "espai": "printspace", "linia": "printline", "netejapantalla": "clearscreen",
+    "demanatext": "inserttext", "demananumero": "asknumber", "demanadata": "askdate",
+    "confirma": "confirm", "pausa": "pause", "resultat": "saveinfo",
+    "desa": "savevar", "carrega": "loadvar", "esborra": "deletevar", "mostravars": "showallvars",
+    "buidavars": "clearallvars", "copiavar": "copyvar", "reanomena": "renvar", "existeix": "checkvar",
+    "comptavars": "countvars", "bloqueja": "lockvar", "desbloqueja": "unlockvar", "exportavars": "exportvars",
+    "creallista": "createlist", "afegeix": "addtolist", "treu": "removefromlist", "agafa": "getfromlist",
+    "compta": "countlist", "mostrallista": "showlist", "ordena": "sortlist", "buidallista": "clearlist",
+    "cercallista": "searchlist", "uneix": "joinlist", "inverteix": "reverse", "treuultim": "poplist",
+    "duplica": "duplicatelist", "sumallista": "sumlist",
+    "creataula": "createtable", "afegeixfila": "insertrow", "esborrafila": "deleterow",
+    "mostrataula": "showtable", "filtra": "filtertable", "comptafiles": "countrows", "cella": "getcell",
+    "canviacella": "updatecell", "buidataula": "cleartable", "exportataula": "exporttable",
+    "majuscules": "uppercase", "minuscules": "lowercase", "llargada": "len", "retalla": "trim",
+    "substitueix": "replace", "tros": "substring", "enganxa": "concat", "conte": "contains",
+    "trosseja": "split", "capitalitza": "capitalize", "repeteix": "repeattext", "omple": "padleft",
+    "prova1x1": "math1x1", "suma": "add", "resta": "sub", "multiplica": "mult", "divideix": "div",
+    "residu": "mod", "arrodoneix": "round", "maxim": "max", "minim": "min",
+    "hora": "gettime", "data": "getdate", "any": "getyear", "mes": "getmonth", "dia": "getday",
+    "registra": "log", "mostraregistre": "showlog",
+    "si": "if", "sino": "else", "fisi": "endif", "fi": "endprogram",
+}
+NOM_CA = {en: ca for ca, en in ALIES.items()}
+_ACCENTS = str.maketrans("àáèéìíïòóùúüç", "aaeeiiiooouuc", "·")
+
+
+def canonic(cmd):
+    """Nom intern (anglès) d'una funció escrita en català o en anglès."""
+    c = cmd.lower().translate(_ACCENTS).replace(".", "")
+    return ALIES.get(c, c)
+
+
+def si_no(v):
+    t = str(v).strip().lower().translate(_ACCENTS)
+    return {"si": "yes", "yes": "yes", "no": "no"}.get(t, v)
+
+
 class ChaufaInterpreter:
-    INTERP = re.compile(r"\(:([a-zA-Z0-9]+)([^()]*)\)")
+    INTERP = re.compile(r"\(:([^\s()]+)([^()]*)\)")
 
     def __init__(self, entrada=input, sortida=print):
         self.input = entrada
@@ -82,7 +121,7 @@ class ChaufaInterpreter:
             try:
                 if line.startswith(":"):
                     cmd, _, arg = line[1:].strip().partition(" ")
-                    cmd = cmd.lower()
+                    cmd = canonic(cmd)
                     if cmd == "if":
                         cond = actiu and self.condicio(arg)
                         pila.append([cond, cond])
@@ -110,6 +149,9 @@ class ChaufaInterpreter:
             except ChaufaError as e:
                 self.print(f"Chaufa error (línia {self.linia}): {e}")
                 return 1
+            except IndexError:
+                self.print(f"Chaufa error (línia {self.linia}): falten arguments a «{line}»")
+                return 1
         if pila:
             self.print("Chaufa error: falta :endif")
             return 1
@@ -119,7 +161,7 @@ class ChaufaInterpreter:
     def interpola(self, text):
         # resol de dins cap a fora per si hi ha crides niades
         for _ in range(20):
-            nou = self.INTERP.sub(lambda m: fmt(self.avalua(m.group(1).lower(), m.group(2).strip())), text)
+            nou = self.INTERP.sub(lambda m: fmt(self.avalua(canonic(m.group(1)), m.group(2).strip())), text)
             if nou == text:
                 break
             text = nou
@@ -143,7 +185,7 @@ class ChaufaInterpreter:
         m = re.match(r"\s*(\S+)\s*(==|!=|>=|<=|>|<)\s*(.*?)\s*$", self.interpola(expr))
         if not m:
             raise ChaufaError(f"condició no vàlida: {expr}")
-        a, op, b = self.valor(m.group(1)), m.group(2), self.valor(m.group(3))
+        a, op, b = si_no(self.valor(m.group(1))), m.group(2), si_no(self.valor(m.group(3)))
         if es_numero(a) and es_numero(b):
             a, b = float(a), float(b)
         else:
@@ -527,18 +569,19 @@ AJUDA = [
 
 def mostra_ajuda(arg, escriu=print):
     """:help sense res: llista per categories. :help nom: explica una funció."""
-    arg = arg.strip().lstrip(":").lower()
+    arg = canonic(arg.strip().lstrip(":")) if arg.strip() else ""
     if not arg:
         escriu("Chaufa " + VERSIO + " — mode interactiu")
         escriu("  /text            mostra un text      :funció arguments   executa una funció")
         escriu("  (:funció)        dins d'un text, s'hi posa el resultat")
-        escriu("  :help nom        explica una funció (p. ex. :help addtolist)")
+        escriu("  Cada funció té nom en anglès i en català: :addtolist o :afegeix, :if o :si…")
+        escriu("  :help nom        explica una funció (p. ex. :help afegeix)")
         escriu("  :help paraula    cerca funcions (p. ex. :help llista)")
         escriu("  :reset           esborra variables, llistes i taula")
-        escriu("  :exit            surt (també :surt o Ctrl+D)")
+        escriu("  :exit            surt (també :surt o Ctrl+D)   :ajuda = :help")
         escriu("")
         for grup, funcions in AJUDA:
-            noms = "  ".join(f for f, _, _ in funcions)
+            noms = "  ".join(f + (f"/{NOM_CA[f[1:]]}" if f[1:] in NOM_CA else "") for f, _, _ in funcions)
             escriu(f"{grup}:")
             escriu("  " + noms)
         return
@@ -547,7 +590,8 @@ def mostra_ajuda(arg, escriu=print):
         for f, desc, ex in funcions:
             nom = f.lstrip(":")
             if nom == arg:
-                escriu(f"{f}  ·  {grup}")
+                ca = NOM_CA.get(nom)
+                escriu(f"{f}" + (f"  (en català: :{ca})" if ca else "") + f"  ·  {grup}")
                 escriu(f"  {desc}")
                 escriu(f"  Exemple: {ex}")
                 return
@@ -578,12 +622,13 @@ def mode_interactiu(entrada=input, sortida=print):
             sortida("")
             return 0
         net = linia.strip()
-        ordre = net[1:].strip().split(" ", 1)[0].lower() if net.startswith(":") else ""
+        ordre = canonic(net[1:].strip().split(" ", 1)[0]) if net.startswith(":") else ""
+        ordre = {"ajuda": "help", "surt": "exit", "reinicia": "reset"}.get(ordre, ordre)
         if not nivell:
-            if ordre in ("exit", "surt", "quit", "endprogram"):
+            if ordre in ("exit", "quit", "endprogram"):
                 return 0
             if ordre == "help":
-                mostra_ajuda(net[1:].strip()[4:], sortida)
+                mostra_ajuda(net[1:].strip().partition(" ")[2], sortida)
                 continue
             if ordre == "reset":
                 interp = ChaufaInterpreter(entrada=entrada, sortida=sortida)

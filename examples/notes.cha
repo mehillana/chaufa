@@ -1,0 +1,23 @@
+# Notes de la classe
+:creataula Alumne,Nota,Grup
+:afegeixfila Arnau,7.5,A
+:afegeixfila Berta,4,B
+:afegeixfila Carla,9,A
+:afegeixfila Dani,5.5,B
+:mostrataula
+:espai
+/Aprovats (5 o més):
+:filtra Nota >= 5
+:creallista notes
+:afegeix notes (:cella 0 Nota)
+:afegeix notes (:cella 1 Nota)
+:afegeix notes (:cella 2 Nota)
+:afegeix notes (:cella 3 Nota)
+:divideix (:sumallista notes) (:comptafiles)
+:desa mitjana
+/Mitjana de la classe: (:carrega mitjana)
+:si mitjana >= 6
+/La classe va bé.
+:sino
+/Cal reforçar.
+:fisi

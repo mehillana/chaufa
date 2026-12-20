@@ -1,0 +1,15 @@
+# Llista de la compra
+:creallista compra
+:afegeix compra pa
+:afegeix compra tomàquets
+:afegeix compra oli
+:afegeix compra formatge
+:afegeix compra cafè
+:ordena compra
+/=== A COMPRAR ((:compta compra) coses) ===
+:mostrallista compra
+:espai
+/En una línia: (:uneix compra , )
+:cercallista compra oli
+:treu compra 0
+/Ja tinc el primer. Queden (:compta compra).

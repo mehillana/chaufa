@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples · Chaufa</title>
+<meta name="description" content="Programes d&#x27;exemple de Chaufa en català i en anglès: llista de la compra, notes, propines, inventari, analitzador de text, despeses i més.">
+<link rel="canonical" href="https://chaufa.mehillana.cat/exemples.html">
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Exemples · Chaufa">
+<meta property="og:description" content="Programes d&#x27;exemple de Chaufa en català i en anglès: llista de la compra, notes, propines, inventari, analitzador de text, despeses i més.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chaufa.mehillana.cat/icon-512.png">
+<link rel="preload" href="fonts/google-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/estil.css?v=1.3.0">
+<script>try{var t=localStorage.getItem("chaufa-tema");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema=t||"fosc"}catch(e){}</script>
+
+</head>
+<body data-pagina="exemples">
+<a class="salta" href="#contingut">Salta al contingut</a>
+<header class="cap"><div class="ample">
+  <a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Chaufa <span class="versio">v1.3.0</span></a>
+  <nav class="nav" aria-label="Principal"><a href="apren.html">Aprèn</a><a href="playground.html">Playground</a><a href="referencia.html">Referència</a><a href="exemples.html" aria-current="page">Exemples</a><a href="descarrega.html">Descarrega</a></nav>
+  <div class="eines">
+    <span class="seg-et">Codi</span>
+    <div class="seg seg-idioma" role="group" aria-label="Idioma del codi"><button data-idioma="ca" aria-pressed="true" title="Codi en català">CA</button><button data-idioma="en" aria-pressed="false" title="Code in English">EN</button></div>
+    <button class="icona-boto" id="boto-tema" aria-label="Canvia entre mode clar i fosc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icona-boto" href="https://github.com/mehillana/chaufa" aria-label="Codi font a GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    <button class="icona-boto menu-boto" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="contingut">
+<div class="pagina-cap"><div class="ample"><span class="etiq">Exemples</span><h1>Programes d'exemple</h1><p>Programes complets que pots executar aquí mateix o obrir al playground per modificar-los. Tots existeixen en català i en anglès: canvia l'idioma a dalt de tot.</p></div></div>
+<div class="ample" style="padding-top:36px;padding-bottom:80px">
+  <div class="filtres" id="ex-filtres" role="group" aria-label="Filtra per tema"></div>
+  <div class="graella g2" id="ex-graella"></div>
+</div>
+</main>
+<footer class="peu-web"><div class="ample">
+  <div><a class="logo" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Chaufa</a><p style="margin-top:12px;max-width:300px">Un llenguatge senzill per organitzar, guardar i processar dades. Fet per <a href="https://mehillana.github.io/mehillana/">/mehillana</a>.</p></div>
+  <div><h4>Llenguatge</h4><ul><li><a href="apren.html">Aprèn</a></li><li><a href="referencia.html">Referència</a></li><li><a href="exemples.html">Exemples</a></li></ul></div>
+  <div><h4>Eines</h4><ul><li><a href="playground.html">Playground</a></li><li><a href="descarrega.html">Descarrega</a></li><li><a href="chaufa.py" download>chaufa.py</a></li></ul></div>
+  <div><h4>Projecte</h4><ul><li><a href="https://github.com/mehillana/chaufa">GitHub</a></li><li><a href="https://github.com/mehillana/chaufa/blob/main/CHANGELOG.md">Novetats</a></li><li><a href="https://github.com/mehillana/chaufa/blob/main/LICENSE">Llicència MIT</a></li></ul></div>
+  <div class="baix"><span>© 2026 Etienne González Zárate · Codi amb llicència MIT</span><span>Chaufa 1.3.0 · Google Sans (OFL)</span></div>
+</div></footer>
+<script src="web/dades.js?v=1.3.0"></script>
+<script src="web/chaufa.js?v=1.3.0"></script>
+<script src="web/contingut.js?v=1.3.0"></script>
+<script src="web/web.js?v=1.3.0"></script>
+</body>
+</html>

@@ -1,214 +1,194 @@
 <!doctype html>
 <html lang="ca">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Chaufa — documentació del llenguatge</title>
-<meta name="description" content="Chaufa és un llenguatge de programació minimalista per organitzar, guardar i processar dades des del terminal. Instal·lació, sintaxi i les 78 funcions." />
-<meta name="theme-color" content="#b45309" />
-<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png" />
-<link rel="icon" type="image/svg+xml" href="./icon.svg" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-<link rel="manifest" href="./manifest.webmanifest" />
-<meta property="og:title" content="Chaufa — documentació" />
-<meta property="og:description" content="Un llenguatge senzill per treballar amb dades: sense claus, sense punts i coma, sense cometes." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="./icon-512.png" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaufa", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "1.2.0", "inLanguage": "ca", "description": "Llenguatge de programació minimalista per organitzar, guardar i processar dades des del terminal.", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://mehillana.cat/#etienne", "@type": "Person", "name": "Etienne González Zárate", "alternateName": "mehillana"}, "codeRepository": "https://github.com/mehillana/chaufa"}</script>
-<style>
-:root{--bg:#fffaf5;--fg:#1c1917;--muted:#78716c;--acc:#c2410c;--acc2:#7c2d12;--card:#fff;--line:#e7e5e4;--code:#1c1917;--codefg:#fde68a}
-@media (prefers-color-scheme:dark){:root{--bg:#151210;--fg:#f5f5f4;--muted:#a8a29e;--card:#1f1b18;--line:#3a332e;--acc:#fb923c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}section,h3{scroll-margin-top:70px}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
-a{color:var(--acc)}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:1040px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}
-.bar img{width:30px;height:30px;border-radius:8px}.bar b{font-size:1.15rem}
-.bar nav{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap;font-size:.95rem}.bar nav a{color:var(--fg);text-decoration:none}.bar nav a:hover{color:var(--acc)}
-main{max-width:1040px;margin:auto;padding:0 1.2rem 4rem}
-.hero{padding:3.5rem 0 2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 1rem}.hero h1 span{color:var(--acc)}
-.hero p{color:var(--muted);font-size:1.1rem;margin:0 0 1.4rem}
-.btns{display:flex;gap:.7rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:10px;background:var(--acc2);color:#fff;text-decoration:none;font-weight:600}.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
-pre{background:var(--code);color:#f5f5f4;padding:1rem 1.2rem;border-radius:12px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
-pre .p{color:var(--codefg)}pre .f{color:#fdba74}pre .c{color:#a8a29e}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
-td code,p code,li code{background:color-mix(in srgb,var(--acc) 12%,transparent);padding:.1em .35em;border-radius:5px}
-section{padding-top:2.5rem}h2{font-size:1.7rem;margin:0 0 1rem}h3{margin:2rem 0 .6rem}h3 small{color:var(--muted);font-weight:400;font-size:.8rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}.card h3{margin:0 0 .4rem;font-size:1.05rem}.card p{margin:0;color:var(--muted)}
-.big{font-size:2rem;font-weight:800;color:var(--acc);font-family:ui-monospace,monospace}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.lbl{font-size:.8rem;color:var(--muted);margin:.2rem 0 .4rem;text-transform:uppercase;letter-spacing:.06em}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}
-th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}tr:last-child td{border-bottom:0}
-td:first-child{white-space:nowrap}
-.tools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
-.tools input{flex:1;min-width:220px;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
-.toc{display:flex;gap:.4rem;flex-wrap:wrap}.toc a{font-size:.85rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg)}
-.none{display:none;color:var(--muted)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}footer div{max-width:1040px;margin:auto;padding:1.5rem 1.2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
-@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.bar nav{display:none}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaufa — el llenguatge que es llegeix com una llista de coses a fer</title>
+<meta name="description" content="Chaufa és un llenguatge de programació senzill i bilingüe (català i anglès) per organitzar, guardar i processar dades. Prova&#x27;l al navegador.">
+<link rel="canonical" href="https://chaufa.mehillana.cat/">
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Chaufa — el llenguatge que es llegeix com una llista de coses a fer">
+<meta property="og:description" content="Chaufa és un llenguatge de programació senzill i bilingüe (català i anglès) per organitzar, guardar i processar dades. Prova&#x27;l al navegador.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chaufa.mehillana.cat/icon-512.png">
+<link rel="preload" href="fonts/google-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/estil.css?v=1.3.0">
+<script>try{var t=localStorage.getItem("chaufa-tema");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema=t||"fosc"}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaufa", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "1.3.0", "inLanguage": ["ca", "en"], "description": "Chaufa és un llenguatge de programació senzill i bilingüe (català i anglès) per organitzar, guardar i processar dades. Prova'l al navegador.", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne González Zárate", "alternateName": "mehillana"}, "codeRepository": "https://github.com/mehillana/chaufa"}</script>
 </head>
-<body>
-<header><div class="bar"><img src="./icon.svg" alt="" /><b>Chaufa</b><nav><a href="#comencar">Començar</a><a href="#interactiu">Consola</a><a href="#sintaxi">Sintaxi</a><a href="#exemples">Exemples</a><a href="#funcions">Funcions</a><a href="https://github.com/mehillana/chaufa">Codi</a></nav></div></header>
-<main>
-<section class="hero">
-<div>
-<h1>Programar dades, <span>sense soroll.</span></h1>
-<p>Chaufa és un llenguatge minimalista per organitzar, guardar i processar dades des del terminal. Sense funció principal, sense imports, sense punts i coma ni cometes: cada línia diu què fa amb un sol caràcter.</p>
-<div class="btns"><a class="btn" href="https://raw.githubusercontent.com/mehillana/chaufa/main/chaufa.py" download>Descarrega chaufa.py</a><a class="btn alt" href="#funcions">Veure les 78 funcions</a></div>
-<p style="font-size:.9rem;margin-top:1rem">Versió 1.2.0 · Llicència MIT · Només cal Python 3.8 o més nou</p>
-</div>
-<pre aria-label="Exemple de Chaufa"><span class="c"># hola.cha</span>
-<span class="p">/</span>Com et dius?
-<span class="f">:inserttext</span>
-<span class="f">:saveinfo</span>
-<span class="f">:savevar</span> nom
-<span class="p">/</span>Hola, (<span class="f">:loadvar</span> nom)! Avui és (<span class="f">:getdate</span>).</pre>
-</section>
+<body data-pagina="inici">
+<a class="salta" href="#contingut">Salta al contingut</a>
+<header class="cap"><div class="ample">
+  <a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Chaufa <span class="versio">v1.3.0</span></a>
+  <nav class="nav" aria-label="Principal"><a href="apren.html">Aprèn</a><a href="playground.html">Playground</a><a href="referencia.html">Referència</a><a href="exemples.html">Exemples</a><a href="descarrega.html">Descarrega</a></nav>
+  <div class="eines">
+    <span class="seg-et">Codi</span>
+    <div class="seg seg-idioma" role="group" aria-label="Idioma del codi"><button data-idioma="ca" aria-pressed="true" title="Codi en català">CA</button><button data-idioma="en" aria-pressed="false" title="Code in English">EN</button></div>
+    <button class="icona-boto" id="boto-tema" aria-label="Canvia entre mode clar i fosc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icona-boto" href="https://github.com/mehillana/chaufa" aria-label="Codi font a GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    <button class="icona-boto menu-boto" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="contingut">
 
-<section>
-<div class="grid">
-<div class="card"><div class="big">/</div><h3>Mostrar</h3><p>Tot el que comença per barra s'escriu a la pantalla.</p></div>
-<div class="card"><div class="big">:</div><h3>Fer</h3><p>Els dos punts criden una funció: guardar, calcular, ordenar, filtrar…</p></div>
-<div class="card"><div class="big">( )</div><h3>Inserir</h3><p>Dins d'un text, <code>(:funció)</code> s'hi substitueix pel seu resultat.</p></div>
-</div>
-</section>
+<section class="heroi"><div class="ample">
+  <div>
+    <a class="novetat" href="apren.html#idiomes"><b>Nou a 1.3.0</b> Escriu el codi en català o en anglès →</a>
+    <h1>Programar, <em>línia a línia</em>.</h1>
+    <p class="sub">Chaufa és un llenguatge per organitzar, guardar i processar dades que es llegeix com una llista de coses a fer. Sense soroll, en el teu idioma.</p>
+    <div class="accions">
+      <a class="boto ple" href="playground.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Obre el playground</a>
+      <a class="boto buit" href="apren.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Aprèn-lo en 10 minuts</a>
+    </div>
+    <div class="instal"><span>py chaufa.py programa.cha</span><button class="boto buit petit" data-copia="py chaufa.py programa.cha">Copia</button></div>
+  </div>
+  <div class="finestra" aria-label="Exemple de programa">
+    <div class="fin-cap"><i></i><i></i><i></i><span class="titol">hola.cha</span><span class="dreta"><button class="mini" id="heroi-repeteix">Torna-hi</button></span></div>
+    <div class="fin-cos" id="heroi-codi" aria-live="off"></div>
+    <div class="fin-sortida" id="heroi-sortida"></div>
+  </div>
+</div></section>
 
-<section id="comencar">
-<h2>Començar</h2>
-<p>Descarrega <a href="https://raw.githubusercontent.com/mehillana/chaufa/main/chaufa.py" download><code>chaufa.py</code></a> o clona el repositori. No cal instal·lar cap paquet.</p>
-<pre>git clone https://github.com/mehillana/chaufa.git
-cd chaufa
-python3 chaufa.py examples/inventory.cha</pre>
-<p>A Windows pots fer servir <code>py</code> en lloc de <code>python3</code>. També hi ha <code>--version</code> i <code>--help</code>.</p>
-</section>
+<div class="ample"><div class="xifres">
+  <div><b>78</b><span>funcions integrades</span></div>
+  <div><b>2</b><span>idiomes: català i anglès</span></div>
+  <div><b>0</b><span>dependències</span></div>
+  <div><b>1</b><span>sol fitxer d'intèrpret</span></div>
+  <div><b>MIT</b><span>lliure i obert</span></div>
+</div></div>
 
-<section id="interactiu">
-<h2>Mode interactiu</h2>
-<p>Si executes <code>chaufa.py</code> sense cap fitxer, s’obre una consola on cada línia s’executa en prémer Enter. És la manera més ràpida d’aprendre i de provar idees.</p>
-<pre>$ python3 chaufa.py
-Chaufa 1.2.0 — mode interactiu. Escriu :help per veure què pots fer, o :exit per sortir.
-<span class="p">cha&gt;</span> <span class="f">:createlist</span> fruites
-<span class="p">cha&gt;</span> <span class="f">:addtolist</span> fruites poma
-<span class="p">cha&gt;</span> /Tinc (<span class="f">:countlist</span> fruites) fruita
-Tinc 1 fruita
-<span class="p">cha&gt;</span> <span class="f">:help</span> llista
-Funcions relacionades amb «llista»: …</pre>
-<ul>
-<li><code>:help</code> mostra totes les funcions per categories; <code>:help nom</code> n’explica una amb un exemple; <code>:help paraula</code> en cerca.</li>
-<li>Els blocs <code>:if</code> … <code>:endif</code> es poden escriure en diverses línies: la consola espera fins que el tanques.</li>
-<li><code>:reset</code> buida la memòria i <code>:exit</code> (o Ctrl+D) surt. Les fletxes recuperen les línies anteriors.</li>
-</ul>
-</section>
+<section class="sec"><div class="ample">
+  <span class="etiq">La sintaxi</span>
+  <h2>Tres regles. Ja està.</h2>
+  <p class="intro">No hi ha res més per aprendre abans de començar. Tot programa de Chaufa es construeix amb aquestes tres peces.</p>
+  <div class="graella g3">
+    <div class="targeta regla"><span class="simbol">/</span><h3>Mostra text</h3><p>Tot el que va després de la barra surt per pantalla, tal com l'escrius.</p><div class="codi" data-ca="/Bon dia!" data-en="/Good morning!" ></div></div>
+    <div class="targeta regla"><span class="simbol">:</span><h3>Executa una funció</h3><p>Els dos punts criden una de les 78 funcions, amb els arguments separats per espais.</p><div class="codi" data-ca=":afegeix compra pa" data-en=":addtolist shopping bread" ></div></div>
+    <div class="targeta regla"><span class="simbol">(:)</span><h3>Insereix un resultat</h3><p>Dins d'un text, el resultat d'una funció s'hi posa al seu lloc.</p><div class="codi" data-ca="/Tens (:compta compra) coses" data-en="/You have (:countlist shopping) items" ></div></div>
+  </div>
+</div></section>
 
-<section id="sintaxi">
-<h2>Sintaxi</h2>
-<ul>
-<li>Els programes es desen en fitxers <code>.cha</code> i s'executen línia per línia.</li>
-<li><code>/text</code> mostra el text a la pantalla. <code>:funció arguments</code> executa una funció.</li>
-<li><code>(:funció)</code> o <code>(:loadvar nom)</code> dins d'una línia hi insereix el resultat.</li>
-<li>Per guardar el que escriu l'usuari: <code>:inserttext</code>, després <code>:saveinfo</code> i <code>:savevar nom</code>.</li>
-<li>Les condicions van entre <code>:if</code>, <code>:else</code> i <code>:endif</code>.</li>
-<li>Les línies que comencen per <code>#</code> són comentaris.</li>
-<li>Si hi ha un error (una funció que no existeix, un <code>:endif</code> que falta, una divisió per zero…), Chaufa s'atura i diu el número de línia.</li>
-</ul>
-</section>
+<section class="sec alt"><div class="ample">
+  <span class="etiq">Bilingüe</span>
+  <h2>Escriu-lo en català. O en anglès.</h2>
+  <p class="intro">Cada funció té dos noms. El mateix intèrpret entén els dos, i fins i tot els pots barrejar dins d'un mateix programa. Al playground, un botó tradueix el codi d'un idioma a l'altre.</p>
+  <div class="bilingue">
+    <div class="codi" data-exemple="compra" data-fix="ca" data-nom="compra.cha" data-executa></div>
+    <div class="igual" aria-hidden="true">=</div>
+    <div class="codi" data-exemple="compra" data-fix="en" data-nom="shopping.cha" data-executa></div>
+  </div>
+</div></section>
 
-<section id="exemples">
-<h2>Exemples</h2>
-<h3>Inventari amb taula i filtre</h3>
-<div class="two">
-<div><div class="lbl">inventory.cha</div><pre>/=== WAREHOUSE INVENTORY CONTROL ===
-:createtable ID,Item,Quantity,Status
-:insertrow 101,Storage_Rack,12,Available
-:insertrow 102,Network_Cable,150,Available
-:insertrow 103,Server_Unit,2,Low_Stock
+<section class="sec"><div class="ample">
+  <span class="etiq">Prova-ho ara</span>
+  <h2>Sense instal·lar res.</h2>
+  <p class="intro">Aquest editor executa Chaufa al teu navegador amb el mateix comportament que l'intèrpret oficial. Canvia el codi i prem <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Escriu <code>:</code> per veure suggeriments.</p>
+  <div class="codi"><div class="barra"><span class="idi">EDITOR</span><span>prova.cha</span><span class="accions"><a class="mini" href="playground.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>Playground complet</a><button class="mini exec" id="prova-exec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Executa</button></span></div>
+    <div id="prova-editor" style="height:270px"></div>
+    <div class="sortida" id="prova-sortida"><span style="color:var(--codi-suau)">La sortida apareixerà aquí.</span></div>
+  </div>
+</div></section>
 
-:log Initialized inventory table with (:countrows) records.
+<section class="sec alt"><div class="ample">
+  <span class="etiq">Per què Chaufa</span>
+  <h2>Fet per treballar amb dades, no per barallar-se amb la sintaxi.</h2>
+  <p class="intro">Totes les eines que necessites per a llistes, taules, text, càlculs i dates ja hi són. No cal instal·lar cap paquet.</p>
+  <div class="graella g4"><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div><h3>Sense soroll</h3><p>Ni claus, ni punts i coma, ni cometes, ni importacions. Cada línia fa una sola cosa.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 9c1.5 3 4 5 6.5 6M11 5c-1 4-3.5 7-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div><h3>Bilingüe de veritat</h3><p>Cada funció té nom en català i en anglès. Tria'n un, o barreja'ls.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Taules de sèrie</h3><p>Crea, filtra, edita i exporta taules a CSV sense cap base de dades.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></div><h3>Llistes potents</h3><p>Ordena, cerca, suma, inverteix i uneix amb una sola ordre.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3M12 17h.01"/></svg></div><h3>Programes que pregunten</h3><p>Demana text, números, dates o un sí o no, i valida la resposta.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Registre amb hora</h3><p>Apunta què fa el programa i quan, i mostra-ho al final.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><h3>Errors que s'entenen</h3><p>Si alguna cosa falla, Chaufa diu què i a quina línia, en català.</p></div><div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div><h3>Consola interactiva</h3><p>Prova les ordres d'una en una amb :help sempre a mà.</p></div></div>
+</div></section>
 
-/Current Inventory Output:
+<section class="sec"><div class="ample">
+  <span class="etiq">Comparació</span>
+  <h2>El mateix, amb menys coses a recordar.</h2>
+  <p class="intro">Una taula de notes i la seva mitjana. A Python cal pensar en diccionaris, bucles i formats de text; a Chaufa, cada línia diu el que fa.</p>
+  <div class="compara">
+    <div><div class="codi python" data-ca="alumnes = [
+    {&quot;nom&quot;: &quot;Arnau&quot;, &quot;nota&quot;: 7.5},
+    {&quot;nom&quot;: &quot;Berta&quot;, &quot;nota&quot;: 4},
+    {&quot;nom&quot;: &quot;Carla&quot;, &quot;nota&quot;: 9},
+]
+print(f&quot;{&#x27;Alumne&#x27;:&lt;8} | Nota&quot;)
+for a in alumnes:
+    print(f&quot;{a[&#x27;nom&#x27;]:&lt;8} | {a[&#x27;nota&#x27;]}&quot;)
+notes = [a[&quot;nota&quot;] for a in alumnes]
+mitjana = sum(notes) / len(notes)
+print(f&quot;Mitjana: {mitjana}&quot;)" data-fix="ca" data-llenguatge="python" data-nom="notes.py"></div><div class="peu"><span>Python</span><span><b>11</b> línies · claus, bucles, f-strings</span></div></div>
+    <div><div class="codi" data-ca=":creataula Alumne,Nota
+:afegeixfila Arnau,7.5
+:afegeixfila Berta,4
+:afegeixfila Carla,9
+:mostrataula
+:creallista notes
+:afegeix notes 7.5
+:afegeix notes 4
+:afegeix notes 9
+/Mitjana: (:divideix (:sumallista notes) 3)" data-en=":createtable Student,Grade
+:insertrow Arnau,7.5
+:insertrow Berta,4
+:insertrow Carla,9
 :showtable
+:createlist grades
+:addtolist grades 7.5
+:addtolist grades 4
+:addtolist grades 9
+/Average: (:div (:sumlist grades) 3)" data-nom="notes.cha" data-executa></div><div class="peu"><span>Chaufa</span><span><b>10</b> línies · una idea per línia</span></div></div>
+  </div>
+</div></section>
 
-:printspace
-/Filtering Low Stock Items:
-:filtertable Status == Low_Stock
+<section class="sec alt"><div class="ample">
+  <span class="etiq">Per a qui és</span>
+  <h2>Per a qui vol resultats, no cerimònies.</h2>
+  <div class="graella g3" style="margin-top:36px">
+    <div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Estudiants i principiants</h3><p>La manera més directa d'entendre què és un programa: variables, decisions, llistes i taules, sense errors de sintaxi que espantin.</p></div>
+    <div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3>Qui treballa amb dades</h3><p>Inventaris, notes, despeses, registres… Organitza-ho i exporta-ho a CSV sense muntar una base de dades.</p></div>
+    <div class="targeta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div><h3>Amants del terminal</h3><p>Un sol fitxer de Python, sense dependències. Automatitza tasques petites i deixa'n constància al registre.</p></div>
+  </div>
+</div></section>
 
-:printspace
-:endprogram</pre></div>
-<div><div class="lbl">Resultat</div><pre>=== WAREHOUSE INVENTORY CONTROL ===
-Current Inventory Output:
-+-----+---------------+----------+-----------+
-| ID  | Item          | Quantity | Status    |
-+-----+---------------+----------+-----------+
-| 101 | Storage_Rack  | 12       | Available |
-| 102 | Network_Cable | 150      | Available |
-| 103 | Server_Unit   | 2        | Low_Stock |
-+-----+---------------+----------+-----------+
+<section class="sec"><div class="ample">
+  <span class="etiq">Explora</span>
+  <h2>Tot el que necessites, en un lloc.</h2>
+  <div class="graella g4" style="margin-top:36px">
+    <a class="targeta" href="apren.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>Aprèn</h3><p>11 lliçons curtes amb codi que pots editar i executar.</p><span class="mes">Comença →</span></a>
+    <a class="targeta" href="playground.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></div><h3>Playground</h3><p>Editor amb suggeriments, consola i inspector de memòria.</p><span class="mes">Obre'l →</span></a>
+    <a class="targeta" href="referencia.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></div><h3>Referència</h3><p>Les 78 funcions amb els dos noms i un exemple de cadascuna.</p><span class="mes">Consulta-la →</span></a>
+    <a class="targeta" href="exemples.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></div><h3>Exemples</h3><p>12 programes complets per inspirar-te.</p><span class="mes">Mira'ls →</span></a>
+  </div>
+</div></section>
 
-Filtering Low Stock Items:
-+-----+-------------+----------+-----------+
-| ID  | Item        | Quantity | Status    |
-+-----+-------------+----------+-----------+
-| 103 | Server_Unit | 2        | Low_Stock |
-+-----+-------------+----------+-----------+</pre></div>
-</div>
-<h3>Registre d'usuaris</h3>
-<pre>/=== USER REGISTRATION SYSTEM ===
-:printspace
+<section class="sec alt"><div class="ample">
+  <span class="etiq centre" style="display:block">Preguntes</span>
+  <h2 class="centre" style="margin-bottom:28px">Preguntes freqüents</h2>
+  <div class="faq">
+    <details><summary>Què necessito per fer anar Chaufa?</summary><p>Només Python 3.8 o més nou. L'intèrpret és un sol fitxer, <code>chaufa.py</code>, sense cap paquet extern. Funciona a Windows, macOS i Linux. I si no vols instal·lar res, tens el playground.</p></details>
+    <details><summary>He d'escriure en català o en anglès?</summary><p>Com vulguis. <code>:afegeix</code> i <code>:addtolist</code> són la mateixa funció. Fins i tot pots barrejar-los. Els noms en català es poden escriure amb accents o sense.</p></details>
+    <details><summary>Chaufa té bucles?</summary><p>No, de moment. Chaufa és deliberadament senzill: s'executa de dalt a baix, amb decisions (<code>:if</code>) que es poden niar. Per repetir una operació sobre moltes dades, hi ha funcions que treballen amb llistes i taules senceres, com <code>:sumlist</code> o <code>:filtertable</code>.</p></details>
+    <details><summary>El playground és igual que l'intèrpret de Python?</summary><p>Sí. El playground executa una còpia en JavaScript del mateix intèrpret, i es comprova amb els mateixos programes que la versió de Python perquè la sortida sigui idèntica, errors inclosos. Només canvia que els fitxers exportats es descarreguen.</p></details>
+    <details><summary>Què vol dir que una funció «retorna» un valor?</summary><p>Que deixa el resultat a la memòria temporal. El pots guardar amb <code>:savevar nom</code> o inserir-lo en un text amb <code>(:funció arguments)</code>.</p></details>
+    <details><summary>Puc fer servir Chaufa per a projectes propis?</summary><p>I tant. Té llicència MIT: el pots fer servir, modificar i compartir lliurement, també en projectes comercials.</p></details>
+  </div>
+</div></section>
 
-/Enter full name:
-:inserttext
-:saveinfo
-:savevar name
+<section class="sec"><div class="ample"><div class="crida">
+  <h2>El teu primer programa és a una línia de distància.</h2>
+  <p>Obre el playground i escriu <code style="background:rgb(255 255 255 / .08);color:#fbbf24">/Hola, món!</code></p>
+  <div class="accions"><a class="boto ple" href="playground.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Comença ara</a><a class="boto buit" href="descarrega.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descarrega chaufa.py</a></div>
+</div></div></section>
 
-/Enter department:
-:inserttext
-:saveinfo
-:savevar dept
-
-:log User (:loadvar name) registered in department (:loadvar dept)
-:printline
-
-/Registration Summary:
-/Name: (:loadvar name)
-/Department: (:loadvar dept)
-/Registered On: (:getdate) at (:gettime)
-
-:printspace
-/Audit Log:
-:showlog
-
-:endprogram</pre>
-<p>Tots els exemples són a la carpeta <a href="https://github.com/mehillana/chaufa/tree/main/examples">examples</a> del repositori.</p>
-</section>
-
-<section id="funcions">
-<h2>Funcions</h2>
-<div class="tools"><input id="q" type="search" placeholder="Cerca una funció… (p. ex. llista, taula, data)" aria-label="Cerca una funció" /></div>
-<div class="toc"><a href="#f-entrada-sortida-i-pantalla">Entrada, sortida i pantalla</a><a href="#f-memoria-i-variables">Memòria i variables</a><a href="#f-llistes">Llistes</a><a href="#f-taules">Taules</a><a href="#f-text">Text</a><a href="#f-aritmetica">Aritmètica</a><a href="#f-data-hora-i-registre">Data, hora i registre</a><a href="#f-control-del-programa">Control del programa</a></div>
-<h3 id="f-entrada-sortida-i-pantalla">Entrada, sortida i pantalla <small>10</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q="/ mostra text a la pantalla del terminal"><td><code>/</code></td><td>Mostra text a la pantalla del terminal</td><td><code>/Display this message</code></td></tr><tr data-q=":inserttext demana a l&#x27;usuari que escrigui un text"><td><code>:inserttext</code></td><td>Demana a l&#x27;usuari que escrigui un text</td><td><code>:inserttext</code></td></tr><tr data-q=":saveinfo desa l&#x27;últim valor escrit o calculat a la memòria temporal"><td><code>:saveinfo</code></td><td>Desa l&#x27;últim valor escrit o calculat a la memòria temporal</td><td><code>/Value: (:saveinfo)</code></td></tr><tr data-q=":clearscreen neteja la pantalla del terminal"><td><code>:clearscreen</code></td><td>Neteja la pantalla del terminal</td><td><code>:clearscreen</code></td></tr><tr data-q=":printline dibuixa una línia horitzontal de separació"><td><code>:printline</code></td><td>Dibuixa una línia horitzontal de separació</td><td><code>:printline</code></td></tr><tr data-q=":pause atura l&#x27;execució fins que es prem una tecla"><td><code>:pause</code></td><td>Atura l&#x27;execució fins que es prem una tecla</td><td><code>:pause</code></td></tr><tr data-q=":asknumber demana un número a l&#x27;usuari"><td><code>:asknumber</code></td><td>Demana un número a l&#x27;usuari</td><td><code>:asknumber</code></td></tr><tr data-q=":askdate demana una data"><td><code>:askdate</code></td><td>Demana una data</td><td><code>:askdate</code></td></tr><tr data-q=":confirm demana una confirmació de sí o no"><td><code>:confirm</code></td><td>Demana una confirmació de sí o no</td><td><code>:confirm Are you sure?</code></td></tr><tr data-q=":printspace escriu una línia en blanc"><td><code>:printspace</code></td><td>Escriu una línia en blanc</td><td><code>:printspace</code></td></tr></tbody></table><h3 id="f-memoria-i-variables">Memòria i variables <small>12</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":savevar guarda el valor de la memòria temporal en una variable amb nom"><td><code>:savevar</code></td><td>Guarda el valor de la memòria temporal en una variable amb nom</td><td><code>:savevar variable_name</code></td></tr><tr data-q=":loadvar recupera el valor d&#x27;una variable"><td><code>:loadvar</code></td><td>Recupera el valor d&#x27;una variable</td><td><code>(:loadvar variable_name)</code></td></tr><tr data-q=":deletevar esborra una variable de la memòria"><td><code>:deletevar</code></td><td>Esborra una variable de la memòria</td><td><code>:deletevar variable_name</code></td></tr><tr data-q=":showallvars mostra totes les variables i el seu contingut"><td><code>:showallvars</code></td><td>Mostra totes les variables i el seu contingut</td><td><code>:showallvars</code></td></tr><tr data-q=":clearallvars esborra totes les variables"><td><code>:clearallvars</code></td><td>Esborra totes les variables</td><td><code>:clearallvars</code></td></tr><tr data-q=":copyvar copia el valor d&#x27;una variable en una de nova"><td><code>:copyvar</code></td><td>Copia el valor d&#x27;una variable en una de nova</td><td><code>:copyvar target_var source_var</code></td></tr><tr data-q=":renvar canvia el nom d&#x27;una variable"><td><code>:renvar</code></td><td>Canvia el nom d&#x27;una variable</td><td><code>:renvar new_key old_key</code></td></tr><tr data-q=":checkvar comprova si existeix una variable"><td><code>:checkvar</code></td><td>Comprova si existeix una variable</td><td><code>:checkvar key</code></td></tr><tr data-q=":countvars retorna quantes variables hi ha guardades"><td><code>:countvars</code></td><td>Retorna quantes variables hi ha guardades</td><td><code>(:countvars)</code></td></tr><tr data-q=":lockvar bloqueja una variable perquè només es pugui llegir"><td><code>:lockvar</code></td><td>Bloqueja una variable perquè només es pugui llegir</td><td><code>:lockvar key</code></td></tr><tr data-q=":unlockvar desbloqueja una variable"><td><code>:unlockvar</code></td><td>Desbloqueja una variable</td><td><code>:unlockvar key</code></td></tr><tr data-q=":exportvars exporta les variables a un fitxer de text"><td><code>:exportvars</code></td><td>Exporta les variables a un fitxer de text</td><td><code>:exportvars</code></td></tr></tbody></table><h3 id="f-llistes">Llistes <small>13</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":createlist crea una llista buida"><td><code>:createlist</code></td><td>Crea una llista buida</td><td><code>:createlist list_name</code></td></tr><tr data-q=":addtolist afegeix un valor al final d&#x27;una llista"><td><code>:addtolist</code></td><td>Afegeix un valor al final d&#x27;una llista</td><td><code>:addtolist list_name value</code></td></tr><tr data-q=":removefromlist treu un element d&#x27;una llista per la seva posició"><td><code>:removefromlist</code></td><td>Treu un element d&#x27;una llista per la seva posició</td><td><code>:removefromlist list_name 0</code></td></tr><tr data-q=":getfromlist obté un element d&#x27;una llista per la seva posició"><td><code>:getfromlist</code></td><td>Obté un element d&#x27;una llista per la seva posició</td><td><code>(:getfromlist list_name 0)</code></td></tr><tr data-q=":countlist retorna quants elements té una llista"><td><code>:countlist</code></td><td>Retorna quants elements té una llista</td><td><code>(:countlist list_name)</code></td></tr><tr data-q=":showlist mostra tots els elements d&#x27;una llista"><td><code>:showlist</code></td><td>Mostra tots els elements d&#x27;una llista</td><td><code>:showlist list_name</code></td></tr><tr data-q=":sortlist ordena la llista de més petit a més gran"><td><code>:sortlist</code></td><td>Ordena la llista de més petit a més gran</td><td><code>:sortlist list_name</code></td></tr><tr data-q=":clearlist buida una llista"><td><code>:clearlist</code></td><td>Buida una llista</td><td><code>:clearlist list_name</code></td></tr><tr data-q=":searchlist cerca un terme dins d&#x27;una llista"><td><code>:searchlist</code></td><td>Cerca un terme dins d&#x27;una llista</td><td><code>:searchlist list_name term</code></td></tr><tr data-q=":joinlist uneix els elements d&#x27;una llista amb un separador"><td><code>:joinlist</code></td><td>Uneix els elements d&#x27;una llista amb un separador</td><td><code>:joinlist list_name ,</code></td></tr><tr data-q=":reverse inverteix l&#x27;ordre d&#x27;una llista"><td><code>:reverse</code></td><td>Inverteix l&#x27;ordre d&#x27;una llista</td><td><code>:reverse list_name</code></td></tr><tr data-q=":poplist treu i retorna l&#x27;últim element d&#x27;una llista"><td><code>:poplist</code></td><td>Treu i retorna l&#x27;últim element d&#x27;una llista</td><td><code>(:poplist list_name)</code></td></tr><tr data-q=":duplicatelist duplica una llista amb un nom nou"><td><code>:duplicatelist</code></td><td>Duplica una llista amb un nom nou</td><td><code>:duplicatelist target source</code></td></tr></tbody></table><h3 id="f-taules">Taules <small>10</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":createtable defineix les columnes d&#x27;una taula"><td><code>:createtable</code></td><td>Defineix les columnes d&#x27;una taula</td><td><code>:createtable Name,Age,Role</code></td></tr><tr data-q=":insertrow afegeix una fila de dades separades per comes"><td><code>:insertrow</code></td><td>Afegeix una fila de dades separades per comes</td><td><code>:insertrow Alice,28,Admin</code></td></tr><tr data-q=":deleterow esborra una fila per la seva posició (comença per 0)"><td><code>:deleterow</code></td><td>Esborra una fila per la seva posició (comença per 0)</td><td><code>:deleterow 0</code></td></tr><tr data-q=":showtable mostra la taula ben formatada al terminal"><td><code>:showtable</code></td><td>Mostra la taula ben formatada al terminal</td><td><code>:showtable</code></td></tr><tr data-q=":filtertable mostra les files que compleixen una condició"><td><code>:filtertable</code></td><td>Mostra les files que compleixen una condició</td><td><code>:filtertable Age &gt; 20</code></td></tr><tr data-q=":countrows retorna quantes files té la taula"><td><code>:countrows</code></td><td>Retorna quantes files té la taula</td><td><code>(:countrows)</code></td></tr><tr data-q=":getcell obté una cel·la per fila i columna"><td><code>:getcell</code></td><td>Obté una cel·la per fila i columna</td><td><code>(:getcell 0 Name)</code></td></tr><tr data-q=":updatecell canvia el valor d&#x27;una cel·la per fila i columna"><td><code>:updatecell</code></td><td>Canvia el valor d&#x27;una cel·la per fila i columna</td><td><code>:updatecell 0 Age 29</code></td></tr><tr data-q=":cleartable buida la taula, columnes incloses"><td><code>:cleartable</code></td><td>Buida la taula, columnes incloses</td><td><code>:cleartable</code></td></tr><tr data-q=":exporttable exporta la taula a un fitxer csv"><td><code>:exporttable</code></td><td>Exporta la taula a un fitxer CSV</td><td><code>:exporttable</code></td></tr></tbody></table><h3 id="f-text">Text <small>12</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":uppercase passa un text a majúscules"><td><code>:uppercase</code></td><td>Passa un text a majúscules</td><td><code>:uppercase text</code></td></tr><tr data-q=":lowercase passa un text a minúscules"><td><code>:lowercase</code></td><td>Passa un text a minúscules</td><td><code>:lowercase text</code></td></tr><tr data-q=":len retorna quants caràcters té un text"><td><code>:len</code></td><td>Retorna quants caràcters té un text</td><td><code>(:len text)</code></td></tr><tr data-q=":trim treu els espais del principi i del final"><td><code>:trim</code></td><td>Treu els espais del principi i del final</td><td><code>:trim text</code></td></tr><tr data-q=":replace substitueix un fragment de text per un altre"><td><code>:replace</code></td><td>Substitueix un fragment de text per un altre</td><td><code>:replace target_var old new</code></td></tr><tr data-q=":substring extreu un tros de text a partir d&#x27;una posició i una llargada"><td><code>:substring</code></td><td>Extreu un tros de text a partir d&#x27;una posició i una llargada</td><td><code>(:substring text 0 5)</code></td></tr><tr data-q=":concat uneix dos textos"><td><code>:concat</code></td><td>Uneix dos textos</td><td><code>:concat str1 str2</code></td></tr><tr data-q=":contains comprova si un text conté un fragment"><td><code>:contains</code></td><td>Comprova si un text conté un fragment</td><td><code>:contains text query</code></td></tr><tr data-q=":split divideix un text en una llista amb un separador"><td><code>:split</code></td><td>Divideix un text en una llista amb un separador</td><td><code>:split text ,</code></td></tr><tr data-q=":capitalize posa en majúscula la primera lletra"><td><code>:capitalize</code></td><td>Posa en majúscula la primera lletra</td><td><code>:capitalize text</code></td></tr><tr data-q=":repeattext repeteix un text n vegades"><td><code>:repeattext</code></td><td>Repeteix un text N vegades</td><td><code>:repeattext text 3</code></td></tr><tr data-q=":padleft omple un text per l&#x27;esquerra fins a una llargada"><td><code>:padleft</code></td><td>Omple un text per l&#x27;esquerra fins a una llargada</td><td><code>:padleft text 10 0</code></td></tr></tbody></table><h3 id="f-aritmetica">Aritmètica <small>10</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":math1x1 fa una comprovació interna del càlcul"><td><code>:math1x1</code></td><td>Fa una comprovació interna del càlcul</td><td><code>(:math1x1)</code></td></tr><tr data-q=":add suma dos números"><td><code>:add</code></td><td>Suma dos números</td><td><code>:add 10 5</code></td></tr><tr data-q=":sub resta el segon número del primer"><td><code>:sub</code></td><td>Resta el segon número del primer</td><td><code>:sub 10 5</code></td></tr><tr data-q=":mult multiplica dos números"><td><code>:mult</code></td><td>Multiplica dos números</td><td><code>:mult 4 5</code></td></tr><tr data-q=":div divideix el primer número pel segon"><td><code>:div</code></td><td>Divideix el primer número pel segon</td><td><code>:div 20 4</code></td></tr><tr data-q=":mod calcula el residu d&#x27;una divisió"><td><code>:mod</code></td><td>Calcula el residu d&#x27;una divisió</td><td><code>:mod 10 3</code></td></tr><tr data-q=":round arrodoneix un decimal a l&#x27;enter més proper"><td><code>:round</code></td><td>Arrodoneix un decimal a l&#x27;enter més proper</td><td><code>:round 4.7</code></td></tr><tr data-q=":max retorna el valor més gran"><td><code>:max</code></td><td>Retorna el valor més gran</td><td><code>:max 12 45</code></td></tr><tr data-q=":min retorna el valor més petit"><td><code>:min</code></td><td>Retorna el valor més petit</td><td><code>:min 12 45</code></td></tr><tr data-q=":sumlist suma tots els números d&#x27;una llista"><td><code>:sumlist</code></td><td>Suma tots els números d&#x27;una llista</td><td><code>(:sumlist list_name)</code></td></tr></tbody></table><h3 id="f-data-hora-i-registre">Data, hora i registre <small>7</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":gettime retorna l&#x27;hora actual (hh:mm:ss)"><td><code>:gettime</code></td><td>Retorna l&#x27;hora actual (HH:MM:SS)</td><td><code>(:gettime)</code></td></tr><tr data-q=":getdate retorna la data actual (dd/mm/aaaa)"><td><code>:getdate</code></td><td>Retorna la data actual (DD/MM/AAAA)</td><td><code>(:getdate)</code></td></tr><tr data-q=":getyear retorna l&#x27;any actual"><td><code>:getyear</code></td><td>Retorna l&#x27;any actual</td><td><code>(:getyear)</code></td></tr><tr data-q=":getmonth retorna el número del mes actual"><td><code>:getmonth</code></td><td>Retorna el número del mes actual</td><td><code>(:getmonth)</code></td></tr><tr data-q=":getday retorna el dia del mes"><td><code>:getday</code></td><td>Retorna el dia del mes</td><td><code>(:getday)</code></td></tr><tr data-q=":log afegeix una entrada amb hora al registre de la sessió"><td><code>:log</code></td><td>Afegeix una entrada amb hora al registre de la sessió</td><td><code>:log System check complete</code></td></tr><tr data-q=":showlog mostra tot el registre de la sessió"><td><code>:showlog</code></td><td>Mostra tot el registre de la sessió</td><td><code>:showlog</code></td></tr></tbody></table><h3 id="f-control-del-programa">Control del programa <small>4</small></h3><table><thead><tr><th>Funció</th><th>Què fa</th><th>Exemple</th></tr></thead><tbody><tr data-q=":if obre un bloc condicional"><td><code>:if</code></td><td>Obre un bloc condicional</td><td><code>:if variable == value</code></td></tr><tr data-q=":else obre el bloc alternatiu"><td><code>:else</code></td><td>Obre el bloc alternatiu</td><td><code>:else</code></td></tr><tr data-q=":endif tanca el bloc condicional"><td><code>:endif</code></td><td>Tanca el bloc condicional</td><td><code>:endif</code></td></tr><tr data-q=":endprogram acaba el programa"><td><code>:endprogram</code></td><td>Acaba el programa</td><td><code>:endprogram</code></td></tr></tbody></table>
-<p class="none" id="cap">Cap funció coincideix amb la cerca.</p>
-</section>
 </main>
-<footer><div><span>Chaufa és un projecte de <a href="https://mehillana.github.io/" id="perfil">mehillana</a>, programari lliure en català.</span><span><a href="https://github.com/mehillana/chaufa">Codi font a GitHub</a></span></div></footer>
-<script>
-(function(){
-  var h=location.hostname;
-  if(h==='mehillana.cat'||h.endsWith('.mehillana.cat')){document.getElementById('perfil').href='https://mehillana.cat/';}
-  var q=document.getElementById('q'),rows=[].slice.call(document.querySelectorAll('tr[data-q]')),cap=document.getElementById('cap');
-  q.addEventListener('input',function(){
-    var v=q.value.trim().toLowerCase(),vis=0;
-    rows.forEach(function(r){var ok=!v||r.dataset.q.indexOf(v)>-1;r.style.display=ok?'':'none';if(ok)vis++;});
-    document.querySelectorAll('#funcions table').forEach(function(t){
-      var any=[].some.call(t.querySelectorAll('tr[data-q]'),function(r){return r.style.display!=='none';});
-      t.style.display=any?'':'none';t.previousElementSibling.style.display=any?'':'none';
-    });
-    cap.style.display=vis?'none':'block';
-  });
-})();
-</script>
+<footer class="peu-web"><div class="ample">
+  <div><a class="logo" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Chaufa</a><p style="margin-top:12px;max-width:300px">Un llenguatge senzill per organitzar, guardar i processar dades. Fet per <a href="https://mehillana.github.io/mehillana/">/mehillana</a>.</p></div>
+  <div><h4>Llenguatge</h4><ul><li><a href="apren.html">Aprèn</a></li><li><a href="referencia.html">Referència</a></li><li><a href="exemples.html">Exemples</a></li></ul></div>
+  <div><h4>Eines</h4><ul><li><a href="playground.html">Playground</a></li><li><a href="descarrega.html">Descarrega</a></li><li><a href="chaufa.py" download>chaufa.py</a></li></ul></div>
+  <div><h4>Projecte</h4><ul><li><a href="https://github.com/mehillana/chaufa">GitHub</a></li><li><a href="https://github.com/mehillana/chaufa/blob/main/CHANGELOG.md">Novetats</a></li><li><a href="https://github.com/mehillana/chaufa/blob/main/LICENSE">Llicència MIT</a></li></ul></div>
+  <div class="baix"><span>© 2026 Etienne González Zárate · Codi amb llicència MIT</span><span>Chaufa 1.3.0 · Google Sans (OFL)</span></div>
+</div></footer>
+<script src="web/dades.js?v=1.3.0"></script>
+<script src="web/chaufa.js?v=1.3.0"></script>
+<script src="web/contingut.js?v=1.3.0"></script>
+<script src="web/web.js?v=1.3.0"></script>
 </body>
 </html>

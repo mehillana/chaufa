@@ -1,0 +1,21 @@
+# Despeses del mes
+:creallista despeses
+:afegeix despeses 420
+:afegeix despeses 65.30
+:afegeix despeses 38
+:afegeix despeses 120.75
+:sumallista despeses
+:desa gastat
+:resta 700 gastat
+:desa queda
+/Has gastat (:carrega gastat) € de 700 €.
+:si queda < 0
+/Atenció: t'has passat (:resta 0 queda) €!
+:sino
+:si queda < 100
+/Vas just: només et queden (:carrega queda) €.
+:sino
+/Tot bé: et queden (:carrega queda) €.
+:fisi
+:fisi
+/La despesa més gran: (:maxim 420 120.75) €
