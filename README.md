@@ -1,6 +1,6 @@
 # Chaufa
 
-**Web:** https://chaufa.mehillana.cat · https://mehillana.github.io/chaufa/ — playground, curs, referència i exemples (en català).
+**Web:** https://mehillana.github.io/chaufa/ (al gener, també chaufa.mehillana.cat) — playground, curs, referència i exemples (en català).
 
 Chaufa is a minimalist programming language designed for data organization, storage, retrieval, and processing. It provides a simple syntax that eliminates unnecessary boilerplate code, making it the easiest modern language to learn and use.
 
@@ -36,7 +36,7 @@ You can even mix both in the same file. See the Catalan column in [FUNCTIONS.md]
 
 ## Try it in the browser
 
-The [playground](https://chaufa.mehillana.cat/playground.html) runs a JavaScript port of the interpreter (`web/chaufa.js`) that is tested against `chaufa.py` to produce identical output. It has autocompletion, a memory inspector, shareable links and one-click translation between Catalan and English.
+The [playground](https://mehillana.github.io/chaufa/playground.html) runs a JavaScript port of the interpreter (`web/chaufa.js`) that is tested against `chaufa.py` to produce identical output. It has autocompletion, a memory inspector, shareable links and one-click translation between Catalan and English.
 
 ## Architecture
 
