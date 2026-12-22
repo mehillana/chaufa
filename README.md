@@ -1,6 +1,6 @@
 # Chaufa
 
-**Web:** https://mehillana.github.io/chaufa/ (al gener, també chaufa.mehillana.cat) — playground, curs, referència i exemples (en català).
+**Web:** https://mehillana.github.io/chaufa/ — playground, curs, referència i exemples (en català).
 
 Chaufa is a minimalist programming language designed for data organization, storage, retrieval, and processing. It provides a simple syntax that eliminates unnecessary boilerplate code, making it the easiest modern language to learn and use.
 
