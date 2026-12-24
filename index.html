@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/google-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/estil.css?v=1.3.1">
+<link rel="stylesheet" href="web/estil.css?v=1.3.0">
 <script>try{var t=localStorage.getItem("chaufa-tema");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema=t||"fosc"}catch(e){}</script>
 </head>
 <body data-pagina="inici">
@@ -56,13 +56,10 @@
     </div>
     <div class="instal"><span>py chaufa.py programa.cha</span><button class="boto buit petit" data-copia="py chaufa.py programa.cha">Copia</button></div>
   </div>
-  <div class="heroi-dreta">
-  <img class="il-heroi" src="il/chaufa-general.webp" alt="" width="1200" height="848">
   <div class="finestra" aria-label="Exemple de programa">
     <div class="fin-cap"><i></i><i></i><i></i><span class="titol">hola.cha</span><span class="dreta"><button class="mini" id="heroi-repeteix">Torna-hi</button></span></div>
     <div class="fin-cos" id="heroi-codi" aria-live="off"></div>
     <div class="fin-sortida" id="heroi-sortida"></div>
-  </div>
   </div>
 </div></section>
 
@@ -78,7 +75,6 @@
   <span class="etiq">La sintaxi</span>
   <h2>Tres regles. Ja està.</h2>
   <p class="intro">No hi ha res més per aprendre abans de començar. Tot programa de Chaufa es construeix amb aquestes tres peces.</p>
-  <img class="il-sec" src="il/chaufa-cartes.webp" alt="" width="800" height="566" loading="lazy">
   <div class="graella g3">
     <div class="targeta regla"><span class="simbol">/</span><h3>Mostra text</h3><p>Tot el que va després de la barra surt per pantalla, tal com l'escrius.</p><div class="codi" data-ca="/Bon dia!" data-en="/Good morning!" ></div></div>
     <div class="targeta regla"><span class="simbol">:</span><h3>Executa una funció</h3><p>Els dos punts criden una de les 78 funcions, amb els arguments separats per espais.</p><div class="codi" data-ca=":afegeix compra pa" data-en=":addtolist shopping bread" ></div></div>
@@ -101,7 +97,6 @@
   <span class="etiq">Prova-ho ara</span>
   <h2>Sense instal·lar res.</h2>
   <p class="intro">Aquest editor executa Chaufa al teu navegador amb el mateix comportament que l'intèrpret oficial. Canvia el codi i prem <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Escriu <code>:</code> per veure suggeriments.</p>
-  <img class="il-sec" src="il/chaufa-playground.webp" alt="" width="800" height="566" loading="lazy">
   <div class="codi"><div class="barra"><span class="idi">EDITOR</span><span>prova.cha</span><span class="accions"><a class="mini" href="playground.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>Playground complet</a><button class="mini exec" id="prova-exec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Executa</button></span></div>
     <div id="prova-editor" style="height:270px"></div>
     <div class="sortida" id="prova-sortida"><span style="color:var(--codi-suau)">La sortida apareixerà aquí.</span></div>

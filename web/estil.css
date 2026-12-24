@@ -346,8 +346,3 @@ html[data-tema="fosc"] .pg-dreta{background:#0a0807}
   .sec{padding:64px 0}
 }
 .cerca input{padding-right:7rem}@media (max-width:640px){.cerca .compte{display:none}.cerca input{padding-right:1rem}}
-
-/* Il·lustracions d'Etienne */
-.heroi-dreta{display:flex;flex-direction:column;gap:18px;min-width:0}
-.il-heroi{width:100%;height:auto;border-radius:20px;background:#fff;border:1px solid var(--linia,rgb(0 0 0 / .08))}
-.il-sec{display:block;width:100%;max-width:300px;height:auto;margin:0 0 24px;border-radius:16px;background:#fff}
