@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground · Chaufa</title>
+<title>Editor · Chaufa</title>
 <meta name="description" content="Escriu i executa programes de Chaufa al navegador: editor amb suggeriments, consola interactiva, inspector de memòria i traducció català–anglès.">
 <link rel="canonical" href="https://mehillana.github.io/chaufa/playground.html">
 <meta name="theme-color" content="#c2410c">
@@ -11,20 +11,20 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:title" content="Playground · Chaufa">
+<meta property="og:title" content="Editor · Chaufa">
 <meta property="og:description" content="Escriu i executa programes de Chaufa al navegador: editor amb suggeriments, consola interactiva, inspector de memòria i traducció català–anglès.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mehillana.github.io/chaufa/icon-512.png">
 <link rel="preload" href="fonts/google-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/estil.css?v=1.3.0">
+<link rel="stylesheet" href="web/estil.css?v=1.3.1">
 <script>try{var t=localStorage.getItem("chaufa-tema");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema=t||"fosc"}catch(e){}</script>
 
 </head>
 <body data-pagina="playground">
 <a class="salta" href="#contingut">Salta al contingut</a>
 <header class="cap"><div class="ample">
-  <a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Chaufa <span class="versio">v1.3.0</span></a>
-  <nav class="nav" aria-label="Principal"><a href="apren.html">Aprèn</a><a href="playground.html" aria-current="page">Playground</a><a href="referencia.html">Referència</a><a href="exemples.html">Exemples</a><a href="descarrega.html">Descarrega</a></nav>
+  <a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Chaufa <span class="versio">v1.3.1</span></a>
+  <nav class="nav" aria-label="Principal"><a href="apren.html">Aprèn</a><a href="playground.html" aria-current="page">Editor</a><a href="referencia.html">Referència</a><a href="exemples.html">Exemples</a><a href="descarrega.html">Descarrega</a></nav>
   <div class="eines">
     <span class="seg-et">Codi</span>
     <div class="seg seg-idioma" role="group" aria-label="Idioma del codi"><button data-idioma="ca" aria-pressed="true" title="Codi en català">CA</button><button data-idioma="en" aria-pressed="false" title="Code in English">EN</button></div>
@@ -34,7 +34,7 @@
   </div>
 </div></header>
 <main id="contingut">
-<h1 class="salta" style="position:absolute;left:-999px">Playground de Chaufa</h1>
+<h1 class="salta" style="position:absolute;left:-999px">Editor de Chaufa</h1>
 <div class="pg">
   <section class="pg-ed" aria-label="Editor">
     <div class="pg-barra">
@@ -44,7 +44,7 @@
       <select id="pg-exemples" aria-label="Carrega un exemple"></select>
       <button class="mini" id="pg-nou">Nou</button>
       <span class="espai"></span>
-      <button class="mini" id="pg-tradueix" title="Tradueix els noms de les funcions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 9c1.5 3 4 5 6.5 6M11 5c-1 4-3.5 7-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><span>A l'anglès</span></button>
+      <button class="mini" id="pg-tradueix" title="Tradueix els noms de les ordres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 9c1.5 3 4 5 6.5 6M11 5c-1 4-3.5 7-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><span>A l'anglès</span></button>
       <button class="mini" id="pg-comparteix">Comparteix</button>
       <button class="mini" id="pg-baixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>.cha</button>
     </div>
@@ -54,7 +54,7 @@
     <div class="pestanyes" role="tablist">
       <button role="tab" data-p="sortida" aria-selected="true">Sortida</button>
       <button role="tab" data-p="memoria" aria-selected="false">Memòria</button>
-      <button role="tab" data-p="ajuda" aria-selected="false">Funcions</button>
+      <button role="tab" data-p="ajuda" aria-selected="false">Ordres</button>
       <span class="estat" id="pg-estat"></span>
       <button class="mini" id="pg-neteja" style="align-self:center;margin:0 4px 6px">Neteja</button>
     </div>
@@ -65,9 +65,9 @@
 </div>
 </main>
 
-<script src="web/dades.js?v=1.3.0"></script>
-<script src="web/chaufa.js?v=1.3.0"></script>
-<script src="web/contingut.js?v=1.3.0"></script>
-<script src="web/web.js?v=1.3.0"></script>
+<script src="web/dades.js?v=1.3.1"></script>
+<script src="web/chaufa.js?v=1.3.1"></script>
+<script src="web/contingut.js?v=1.3.1"></script>
+<script src="web/web.js?v=1.3.1"></script>
 </body>
 </html>

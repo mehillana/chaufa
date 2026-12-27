@@ -11,6 +11,36 @@
 
   function treuAccents(t) { return t.toLowerCase().replace(/[àáèéìíïòóùúüç·]/g, (c) => ACCENTS[c]); }
   function canonic(cmd) { const c = treuAccents(cmd).replace(/\./g, ""); return ALIES[c] || c; }
+  // Pistes per a qui comença (iguals que a chaufa.py).
+  const ORDRES = [...new Set([...Object.keys(ALIES), ...Object.values(ALIES)])].sort();
+  const MOSTRA = new Set(["mostra", "escriu", "imprimeix", "digues", "diu", "print", "show", "echo", "say", "write"]);
+  function distancia(a, b) {
+    let ant = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const act = [i];
+      for (let j = 1; j <= b.length; j++) act.push(Math.min(ant[j] + 1, act[j - 1] + 1, ant[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0)));
+      ant = act;
+    }
+    return ant[b.length];
+  }
+  function suggereix(cmd) {
+    const c = treuAccents(cmd).replace(/\./g, "");
+    const marge = [...c].length <= 4 ? 1 : 2;
+    let millor = null, dist = marge + 1;
+    for (const o of ORDRES) { const d = distancia([...c], [...o]); if (d < dist) { millor = o; dist = d; } }
+    return millor;
+  }
+  function pistaLinia(line) {
+    const primera = line.split(" ")[0];
+    if (ORDRES.includes(canonic(primera))) return `no entenc «${line}». Les ordres comencen amb dos punts: prova «:${line}».`;
+    return `no entenc «${line}». Per mostrar-ho per pantalla, posa-hi una barra al davant: «/${line}». Per donar una ordre, comença amb dos punts, com «:afegeix compra pa».`;
+  }
+  function pistaOrdre(cmd) {
+    const base = `no conec l'ordre «:${cmd}».`;
+    if (MOSTRA.has(treuAccents(cmd))) return base + " Per mostrar text no cal cap ordre: escriu una barra i el text, com «/Hola».";
+    const sug = suggereix(cmd);
+    return sug ? base + ` Potser volies dir «:${sug}»?` : base + " Pots veure-les totes a la Referència.";
+  }
   function siNo(v) { const t = treuAccents(String(v).trim()); return t === "si" || t === "yes" ? "yes" : t === "no" ? "no" : v; }
 
   function esNumero(v) {
@@ -77,7 +107,7 @@
           } else if (line.startsWith("/")) {
             if (actiu) this.escriu(await this.interpola(line.slice(1)));
           } else if (actiu) {
-            throw new ChaufaError(`línia no reconeguda: ${line}`);
+            throw new ChaufaError(pistaLinia(line));
           }
         } catch (e) {
           if (e instanceof ChaufaError) { this.escriu(`Chaufa error (línia ${this.linia}): ${e.message}`, "error"); return 1; }
@@ -125,7 +155,7 @@
     }
 
     retorna(v) { this.temp = fmt(v); return this.temp; }
-    llista(nom) { if (!(nom in this.lists)) throw new ChaufaError(`la llista '${nom}' no existeix`); return this.lists[nom]; }
+    llista(nom) { if (!(nom in this.lists)) throw new ChaufaError(`la llista '${nom}' no existeix. Primer crea-la amb «:creallista ${nom}».`); return this.lists[nom]; }
     col(nom) { const i = this.tableHeaders.indexOf(nom); if (i < 0) throw new ChaufaError(`la columna '${nom}' no existeix`); return i; }
     fila(idx) { const i = Math.trunc(num(idx)); if (!(i >= 0 && i < this.tableRows.length)) throw new ChaufaError(`la fila ${idx} no existeix`); return i; }
     index(l, x) { const i = Math.trunc(num(x)); if (!(i >= 0 && i < l.length)) throw new ChaufaError(`índex ${i} fora de la llista`); return i; }
@@ -172,7 +202,7 @@
 
         // 2. Variables
         case "savevar": if (!arg) throw new ChaufaError(":savevar necessita un nom"); this.bloquejada(arg); v[arg] = this.temp; break;
-        case "loadvar": if (!(arg in v)) throw new ChaufaError(`la variable '${arg}' no existeix`); return this.retorna(v[arg]);
+        case "loadvar": if (!(arg in v)) throw new ChaufaError(`la variable '${arg}' no existeix. Primer desa-hi un valor amb «:desa ${arg}».`); return this.retorna(v[arg]);
         case "deletevar": this.bloquejada(arg); delete v[arg]; break;
         case "showallvars": for (const [k, x] of Object.entries(v)) this.escriu(`${k} = ${x}` + (this.locked.has(k) ? " (bloquejada)" : "")); break;
         case "clearallvars": for (const k of Object.keys(v)) if (!this.locked.has(k)) delete v[k]; break;
@@ -285,7 +315,7 @@
         case "log": this.logHistory.push(`[${dos(ara.getHours())}:${dos(ara.getMinutes())}:${dos(ara.getSeconds())}] ${arg}`); break;
         case "showlog": this.escriu("--- LOG ---"); this.logHistory.forEach((e) => this.escriu(e)); this.escriu("-----------"); break;
 
-        default: throw new ChaufaError(`funció desconeguda ':${cmd}'`);
+        default: throw new ChaufaError(pistaOrdre(cmd));
       }
       return null;
     }

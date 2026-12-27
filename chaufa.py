@@ -19,7 +19,7 @@ import os
 import re
 import sys
 
-VERSIO = "1.3.0"
+VERSIO = "1.3.1"
 
 
 class ChaufaError(Exception):
@@ -80,6 +80,51 @@ def canonic(cmd):
     """Nom intern (anglès) d'una funció escrita en català o en anglès."""
     c = cmd.lower().translate(_ACCENTS).replace(".", "")
     return ALIES.get(c, c)
+
+
+# Pistes per a qui comença: si una línia o una ordre no s'entén, Chaufa suggereix com arreglar-la.
+_ORDRES = sorted(set(ALIES) | set(ALIES.values()))
+_MOSTRA = {"mostra", "escriu", "imprimeix", "digues", "diu", "print", "show", "echo", "say", "write"}
+
+
+def _distancia(a, b):
+    ant = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        act = [i]
+        for j, cb in enumerate(b, 1):
+            act.append(min(ant[j] + 1, act[j - 1] + 1, ant[j - 1] + (ca != cb)))
+        ant = act
+    return ant[-1]
+
+
+def suggereix(cmd):
+    """L'ordre coneguda més semblant a la que s'ha escrit, o None."""
+    c = cmd.lower().translate(_ACCENTS).replace(".", "")
+    marge = 1 if len(c) <= 4 else 2
+    millor, dist = None, marge + 1
+    for o in _ORDRES:
+        d = _distancia(c, o)
+        if d < dist:
+            millor, dist = o, d
+    return millor
+
+
+def pista_linia(line):
+    primera = line.split(" ", 1)[0]
+    if canonic(primera) in _ORDRES:
+        return f"no entenc «{line}». Les ordres comencen amb dos punts: prova «:{line}»."
+    return (f"no entenc «{line}». Per mostrar-ho per pantalla, posa-hi una barra al davant: «/{line}». "
+            "Per donar una ordre, comença amb dos punts, com «:afegeix compra pa».")
+
+
+def pista_ordre(cmd):
+    base = f"no conec l'ordre «:{cmd}»."
+    if cmd.lower().translate(_ACCENTS) in _MOSTRA:
+        return base + " Per mostrar text no cal cap ordre: escriu una barra i el text, com «/Hola»."
+    sug = suggereix(cmd)
+    if sug:
+        return base + f" Potser volies dir «:{sug}»?"
+    return base + " Pots veure-les totes a la Referència."
 
 
 def si_no(v):
@@ -145,7 +190,7 @@ class ChaufaInterpreter:
                     if actiu:
                         self.print(self.interpola(line[1:]))
                 elif actiu:
-                    raise ChaufaError(f"línia no reconeguda: {line}")
+                    raise ChaufaError(pista_linia(line))
             except ChaufaError as e:
                 self.print(f"Chaufa error (línia {self.linia}): {e}")
                 return 1
@@ -201,7 +246,7 @@ class ChaufaInterpreter:
 
     def llista(self, nom):
         if nom not in self.lists:
-            raise ChaufaError(f"la llista '{nom}' no existeix")
+            raise ChaufaError(f"la llista '{nom}' no existeix. Primer crea-la amb «:creallista {nom}».")
         return self.lists[nom]
 
     def col(self, nom):
@@ -274,7 +319,7 @@ class ChaufaInterpreter:
             v[arg] = self.temp_info
         elif cmd == "loadvar":
             if arg not in v:
-                raise ChaufaError(f"la variable '{arg}' no existeix")
+                raise ChaufaError(f"la variable '{arg}' no existeix. Primer desa-hi un valor amb «:desa {arg}».")
             return self.retorna(v[arg])
         elif cmd == "deletevar":
             if arg in self.locked:
@@ -463,7 +508,7 @@ class ChaufaInterpreter:
             self.print("-----------")
 
         else:
-            raise ChaufaError(f"funció desconeguda ':{cmd}'")
+            raise ChaufaError(pista_ordre(cmd))
         return None
 
 

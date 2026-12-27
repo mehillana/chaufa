@@ -346,3 +346,6 @@ html[data-tema="fosc"] .pg-dreta{background:#0a0807}
   .sec{padding:64px 0}
 }
 .cerca input{padding-right:7rem}@media (max-width:640px){.cerca .compte{display:none}.cerca input{padding-right:1rem}}
+
+/* Al mòbil, els blocs de codi no han d'eixamplar la pàgina: les graelles poden encongir-se i el codi fa scroll dins seu. */
+.apren > *, .compara > *, .graella > *, .passos, .passos > li > div, .bilingue > * { min-width: 0; }

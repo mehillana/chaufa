@@ -1,24 +1,30 @@
 // Exemples i lliçons de la web de Chaufa. Cada programa hi és en català (ca) i en anglès (en).
 window.CHAUFA_CONTINGUT = {
   heroi: {
-    ca: `# El teu primer programa
+    ca: `# Les línies amb # són notes
+# 1. Pregunta el teu nom i el desa
 /Com et dius?
 :demanatext
 :desa nom
+# 2. Et saluda amb el nom i la data d'avui
 /Hola, (:carrega nom)! Avui és (:data).
+# 3. Fa una llista de fruita i la compta
 :creallista fruita
 :afegeix fruita poma
 :afegeix fruita pera
-/Tinc (:compta fruita) fruites: (:uneix fruita , )`,
-    en: `# Your first program
+/Tinc (:compta fruita) fruites a la llista.`,
+    en: `# Lines with # are notes
+# 1. Asks your name and saves it
 /What's your name?
 :inserttext
 :savevar name
+# 2. Greets you with your name and today's date
 /Hello, (:loadvar name)! Today is (:getdate).
+# 3. Makes a fruit list and counts it
 :createlist fruit
 :addtolist fruit apple
 :addtolist fruit pear
-/I have (:countlist fruit) fruits: (:joinlist fruit , )`,
+/I have (:countlist fruit) fruits on the list.`,
     entrades: ["Etienne"],
   },
 
@@ -497,7 +503,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "comentaris", titol: "Comentaris i separadors", resum: "# per a notes, :printspace i :printline per respirar.",
-      text: `<p>Les línies que comencen amb <code>#</code> són comentaris: Chaufa se les salta. Serveixen per explicar què fa el programa.</p><p>Les línies en blanc també s'ignoren. Per deixar un espai a la sortida fas servir <code>:printspace</code> (<code>:espai</code>), i per dibuixar una ratlla, <code>:printline</code> (<code>:linia</code>).</p>`,
+      text: `<p>Les línies que comencen amb <code>#</code> són comentaris: Chaufa se les salta. Serveixen per explicar què fa el programa.</p><p>Les línies en blanc també s'ignoren. Per deixar un espai a la sortida fas servir <code>:espai</code> (<code>:printspace</code>), i per dibuixar una ratlla, <code>:linia</code> (<code>:printline</code>).</p>`,
       repte: "Fes una capçalera amb una ratlla a dalt i una a baix.",
       ca: `# Això no surt per pantalla
 /Capítol 1
@@ -513,8 +519,8 @@ window.CHAUFA_CONTINGUT = {
 /The end.`,
     },
     {
-      id: "funcions", titol: "Funcions", resum: "Els dos punts : criden una funció.",
-      text: `<p>Si una línia comença amb <code>:</code>, és una ordre: el nom de la funció i, després d'un espai, els seus arguments, separats per espais.</p><p>Moltes funcions calculen un resultat i el deixen a la <strong>memòria temporal</strong>. El pots recuperar amb <code>(:saveinfo)</code> (<code>(:resultat)</code>).</p><p>Cada funció té <strong>dos noms</strong>: un en anglès i un en català. <code>:add</code> i <code>:suma</code> fan exactament el mateix.</p>`,
+      id: "funcions", titol: "Ordres", resum: "Els dos punts : donen una ordre.",
+      text: `<p>Si una línia comença amb <code>:</code>, és una ordre: el nom de l'ordre i, després d'un espai, les dades que necessita, separades per espais.</p><p>Moltes ordres calculen un resultat i el deixen a la <strong>memòria temporal</strong>. El pots recuperar amb <code>(:resultat)</code> (<code>(:saveinfo)</code>).</p><p>Cada ordre té <strong>dos noms</strong>: un en anglès i un en català. <code>:add</code> i <code>:suma</code> fan exactament el mateix.</p>`,
       repte: "Calcula quants minuts té una setmana (7 × 24 × 60) amb dues multiplicacions.",
       ca: `:suma 15 27
 /15 + 27 = (:resultat)
@@ -527,7 +533,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "variables", titol: "Variables", resum: ":savevar guarda, (:loadvar) recupera.",
-      text: `<p>Per no perdre un resultat, el guardes amb un nom: <code>:savevar nom</code> (<code>:desa nom</code>) copia la memòria temporal a una variable.</p><p>Dins d'un text, <code>(:loadvar nom)</code> (<code>(:carrega nom)</code>) s'hi substitueix pel valor. Això s'anomena <strong>interpolació</strong> i funciona amb qualsevol funció: <code>(:getdate)</code>, <code>(:add 2 2)</code>…</p><p>A les funcions de càlcul pots passar directament el nom d'una variable: <code>:add preu 5</code>.</p>`,
+      text: `<p>Per no perdre un resultat, el guardes amb un nom: <code>:desa nom</code> (<code>:savevar nom</code>) copia la memòria temporal a una variable.</p><p>Dins d'un text, <code>(:carrega nom)</code> (<code>(:loadvar nom)</code>) s'hi substitueix pel valor. Això s'anomena <strong>interpolació</strong> i funciona amb qualsevol ordre: <code>(:getdate)</code>, <code>(:add 2 2)</code>…</p><p>A les ordres de càlcul pots passar directament el nom d'una variable: <code>:add preu 5</code>.</p>`,
       repte: "Guarda el preu d'un producte, suma-li el 21 % d'IVA i mostra el preu final.",
       ca: `:suma 0 30
 :desa preu
@@ -546,7 +552,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "entrada", titol: "Preguntar", resum: ":inserttext, :asknumber, :confirm…",
-      text: `<p>Un programa pot fer preguntes. <code>:inserttext</code> (<code>:demanatext</code>) espera que l'usuari escrigui alguna cosa; <code>:asknumber</code> (<code>:demananumero</code>) insisteix fins que rep un número; <code>:confirm</code> (<code>:confirma</code>) demana sí o no.</p><p>La resposta queda a la memòria temporal: guarda-la de seguida amb <code>:savevar</code>.</p><p>Al playground, les preguntes apareixen dins de la mateixa consola.</p>`,
+      text: `<p>Un programa pot fer preguntes. <code>:demanatext</code> (<code>:inserttext</code>) espera que l'usuari escrigui alguna cosa; <code>:demananumero</code> (<code>:asknumber</code>) insisteix fins que rep un número; <code>:confirma</code> (<code>:confirm</code>) demana sí o no.</p><p>La resposta queda a la memòria temporal: guarda-la de seguida amb <code>:savevar</code>.</p><p>A l'editor, les preguntes apareixen dins de la mateixa consola.</p>`,
       repte: "Pregunta l'any de naixement i calcula quants anys es fan aquest any amb (:getyear).",
       entrades: ["Laia", "12"],
       ca: `/Com et dius?
@@ -566,7 +572,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "decisions", titol: "Decisions", resum: ":if, :else i :endif.",
-      text: `<p>Per fer una cosa o una altra segons una condició, obres un bloc amb <code>:if</code> (<code>:si</code>), poses el que toca, opcionalment un <code>:else</code> (<code>:sino</code>) i el tanques amb <code>:endif</code> (<code>:fisi</code>).</p><p>Pots comparar amb <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> i <code>&lt;=</code>. Si els dos costats són números, es comparen com a números. Els blocs es poden posar uns dins dels altres.</p><p>Les funcions de sí o no retornen <code>yes</code> o <code>no</code>, i a les condicions <code>sí</code> i <code>yes</code> valen el mateix.</p>`,
+      text: `<p>Per fer una cosa o una altra segons una condició, obres un bloc amb <code>:si</code> (<code>:if</code>), poses el que toca, opcionalment un <code>:sino</code> (<code>:else</code>) i el tanques amb <code>:fisi</code> (<code>:endif</code>).</p><p>Pots comparar amb <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> i <code>&lt;=</code>. Si els dos costats són números, es comparen com a números. Els blocs es poden posar uns dins dels altres.</p><p>Les ordres de sí o no retornen <code>yes</code> o <code>no</code>, i a les condicions <code>sí</code> i <code>yes</code> valen el mateix.</p>`,
       repte: "Pregunta una nota i digues si és un suspens, un aprovat o un excel·lent.",
       entrades: ["7"],
       ca: `/Quina temperatura fa?
@@ -596,7 +602,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "llistes", titol: "Llistes", resum: "Moltes coses sota un mateix nom.",
-      text: `<p>Una llista guarda valors en ordre. La crees amb <code>:createlist</code> (<code>:creallista</code>) i hi afegeixes coses amb <code>:addtolist</code> (<code>:afegeix</code>).</p><p>Les posicions comencen per <strong>0</strong>. Pots ordenar, invertir, cercar, sumar i unir la llista en un sol text.</p>`,
+      text: `<p>Una llista guarda valors en ordre. La crees amb <code>:creallista</code> (<code>:createlist</code>) i hi afegeixes coses amb <code>:afegeix</code> (<code>:addtolist</code>).</p><p>Les posicions comencen per <strong>0</strong>. Pots ordenar, invertir, cercar, sumar i unir la llista en un sol text.</p>`,
       repte: "Fes una llista de cinc notes, ordena-la i mostra la més alta amb :poplist.",
       ca: `:creallista ciutats
 :afegeix ciutats Vic
@@ -619,7 +625,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "taules", titol: "Taules", resum: "Files i columnes, com un full de càlcul.",
-      text: `<p>Per a dades amb diverses columnes, defineix una taula amb <code>:createtable</code> (<code>:creataula</code>) i els noms de les columnes separats per comes. Cada <code>:insertrow</code> (<code>:afegeixfila</code>) hi afegeix una fila.</p><p><code>:showtable</code> la dibuixa alineada, <code>:filtertable</code> mostra només les files que compleixen una condició i <code>:getcell</code> en llegeix una cel·la.</p>`,
+      text: `<p>Per a dades amb diverses columnes, defineix una taula amb <code>:creataula</code> (<code>:createtable</code>) i els noms de les columnes separats per comes. Cada <code>:afegeixfila</code> (<code>:insertrow</code>) hi afegeix una fila.</p><p><code>:showtable</code> la dibuixa alineada, <code>:filtertable</code> mostra només les files que compleixen una condició i <code>:getcell</code> en llegeix una cel·la.</p>`,
       repte: "Fes una taula de pel·lícules amb any i puntuació, i mostra només les de més de 8.",
       ca: `:creataula Planeta,Llunes,Anells
 :afegeixfila Terra,1,no
@@ -642,7 +648,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "text", titol: "Treballar amb text", resum: "Majúscules, trossos, substitucions…",
-      text: `<p>Chaufa té una dotzena de funcions de text: canviar majúscules, comptar caràcters, retallar espais, extreure'n un tros, substituir paraules, dividir una frase en una llista…</p><p>Totes accepten un text o el nom d'una variable.</p>`,
+      text: `<p>Chaufa té una dotzena d'ordres de text: canviar majúscules, comptar caràcters, retallar espais, extreure'n un tros, substituir paraules, dividir una frase en una llista…</p><p>Totes accepten un text o el nom d'una variable.</p>`,
       repte: "Demana una paraula i mostra-la repetida tres vegades i en majúscules.",
       ca: `:minuscules CHAUFA ÉS FÀCIL
 :desa frase
@@ -665,7 +671,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "temps", titol: "Data, hora i registre", resum: "(:getdate), (:gettime) i :log.",
-      text: `<p>Les funcions de temps retornen la data i l'hora del moment: <code>(:getdate)</code>, <code>(:gettime)</code>, <code>(:getyear)</code>…</p><p><code>:log</code> (<code>:registra</code>) apunta un missatge amb l'hora en un registre intern, i <code>:showlog</code> (<code>:mostraregistre</code>) el mostra sencer. Ideal per a programes que processen dades i n'han de deixar rastre.</p>`,
+      text: `<p>Les ordres de temps retornen la data i l'hora del moment: <code>(:getdate)</code>, <code>(:gettime)</code>, <code>(:getyear)</code>…</p><p><code>:registra</code> (<code>:log</code>) apunta un missatge amb l'hora en un registre intern, i <code>:mostraregistre</code> (<code>:showlog</code>) el mostra sencer. Ideal per a programes que processen dades i n'han de deixar rastre.</p>`,
       repte: "Fes un programa que registri tres passos i en acabar mostri el registre.",
       ca: `/Avui és (:data) i són les (:hora).
 /Any (:any), mes (:mes), dia (:dia).
@@ -680,7 +686,7 @@ window.CHAUFA_CONTINGUT = {
     },
     {
       id: "idiomes", titol: "Dos idiomes", resum: "Escriu en català, en anglès o barrejant.",
-      text: `<p>Chaufa entén els noms de les funcions en <strong>català</strong> i en <strong>anglès</strong>. Pots triar-ne un, o barrejar-los dins d'un mateix programa: l'intèrpret els tradueix internament.</p><p>Els noms en català es poden escriure amb accents o sense: <code>:màxim</code> i <code>:maxim</code> són el mateix. Al playground, el botó <em>Tradueix</em> converteix un programa d'un idioma a l'altre.</p>`,
+      text: `<p>Chaufa entén els noms de les ordres en <strong>català</strong> i en <strong>anglès</strong>. Pots triar-ne un, o barrejar-los dins d'un mateix programa: l'intèrpret els tradueix internament.</p><p>Els noms en català es poden escriure amb accents o sense: <code>:màxim</code> i <code>:maxim</code> són el mateix. A l'editor, el botó <em>Tradueix</em> converteix un programa d'un idioma a l'altre.</p>`,
       repte: "Agafa un exemple en anglès i tradueix-lo a mà al català. Després compara'l amb el botó Tradueix.",
       ca: `:suma 2 3
 /català: (:resultat)

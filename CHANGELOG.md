@@ -2,6 +2,12 @@
 
 All notable changes to the Chaufa project will be documented in this file.
 
+## [1.3.1] - 2026-12-27
+
+### Changed
+- Friendlier errors for beginners: a line without `/` or `:` explains how to show text or give a command; a misspelt command suggests the closest one (`:afegix` → `:afegeix`); `:mostra`/`:print` explain that text is shown with `/`; a missing list or variable says how to create it.
+- The website explains Chaufa in plain words for people who have never programmed ("ordres" instead of "funcions", "editor" instead of "playground", Catalan names first in the lessons).
+
 ## [1.3.0] - 2026-12-20
 
 ### Added

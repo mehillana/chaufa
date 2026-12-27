@@ -237,7 +237,7 @@
     el.innerHTML = `<div class="barra"><span class="idi"></span><span class="nom">${esc(el.dataset.nom || "programa.cha")}</span><span class="accions">
       ${executable ? `<button class="mini exec" data-a="exec">${ICONA.play}Executa</button>` : ""}
       <button class="mini" data-a="copia" aria-label="Copia el codi">${ICONA.copia}Copia</button>
-      ${el.dataset.obre !== undefined ? `<a class="mini" data-a="obre" href="#">${ICONA.obre}Playground</a>` : ""}</span></div><pre></pre>${executable ? '<div class="sortida" hidden></div>' : ""}`;
+      ${el.dataset.obre !== undefined ? `<a class="mini" data-a="obre" href="#">${ICONA.obre}Editor</a>` : ""}</span></div><pre></pre>${executable ? '<div class="sortida" hidden></div>' : ""}`;
     const pre = $("pre", el), idi = $(".idi", el), sort = $(".sortida", el);
     const codi = () => f[fix || idioma];
     const altre = el.dataset.llenguatge;
@@ -426,10 +426,10 @@
       $$("a", nav).forEach((a) => a.setAttribute("aria-current", String(a.dataset.id === l.id)));
       cos.innerHTML = `<span class="etiq">Lliçó ${n + 1} de ${L.length}</span><h2>${esc(l.titol)}</h2><p class="resum">${esc(l.resum)}</p>
         <div class="explica">${l.text}</div>
-        <div class="codi" style="margin-top:22px"><div class="barra"><span class="idi">${idioma === "ca" ? "CATALÀ" : "ENGLISH"}</span><span>Edita el codi i executa'l</span><span class="accions"><button class="mini" id="ll-reinicia">${ICONA.refes}Original</button><a class="mini" id="ll-obre" href="#">${ICONA.obre}Playground</a><button class="mini exec" id="ll-exec">${ICONA.play}Executa</button></span></div><div id="ll-editor"></div><div class="sortida" id="ll-sortida"><span style="color:var(--codi-suau)">Prem «Executa» o <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</span></div></div>
+        <div class="codi" style="margin-top:22px"><div class="barra"><span class="idi">${idioma === "ca" ? "CATALÀ" : "ENGLISH"}</span><span>Edita el codi i executa'l</span><span class="accions"><button class="mini" id="ll-reinicia">${ICONA.refes}Original</button><a class="mini" id="ll-obre" href="#">${ICONA.obre}Editor</a><button class="mini exec" id="ll-exec">${ICONA.play}Executa</button></span></div><div id="ll-editor"></div><div class="sortida" id="ll-sortida"><span style="color:var(--codi-suau)">Prem «Executa» o <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</span></div></div>
         <div class="repte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg><div><b>Repte</b>${esc(l.repte)}</div></div>
         <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="ll-feta" ${fetes.has(l.id) ? "checked" : ""}> Marca aquesta lliçó com a feta</label>
-        <div class="navega">${n > 0 ? `<a class="boto buit" href="#${L[n - 1].id}">← ${esc(L[n - 1].titol)}</a>` : "<span></span>"}${n < L.length - 1 ? `<a class="boto ple" href="#${L[n + 1].id}">${esc(L[n + 1].titol)} →</a>` : `<a class="boto ple" href="playground.html">Ves al playground →</a>`}</div>`;
+        <div class="navega">${n > 0 ? `<a class="boto buit" href="#${L[n - 1].id}">← ${esc(L[n - 1].titol)}</a>` : "<span></span>"}${n < L.length - 1 ? `<a class="boto ple" href="#${L[n + 1].id}">${esc(L[n + 1].titol)} →</a>` : `<a class="boto ple" href="playground.html">Obre l'editor →</a>`}</div>`;
       const ent = (idioma === "en" && l.entrades_en) || l.entrades || [];
       consola = crearConsola($("#ll-sortida"), { entrades: ent });
       editor = crearEditor($("#ll-editor"), { valor: l[idioma], compacte: true, onExecuta: () => run() });
@@ -465,7 +465,7 @@
     const llista = $("#ref-llista"), aside = $("#ref-index"), input = $("#ref-cerca"), compte = $("#ref-compte");
     const id = (g) => g.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-");
     function pinta_() {
-      llista.innerHTML = DADES.ajuda.map(([g, fs]) => `<section class="ref-grup" id="${id(g)}"><h2>${esc(g)} <small>${fs.length} funcions</small></h2>${fs.map(([n, d, ex]) => {
+      llista.innerHTML = DADES.ajuda.map(([g, fs]) => `<section class="ref-grup" id="${id(g)}"><h2>${esc(g)} <small>${fs.length} ordres</small></h2>${fs.map(([n, d, ex]) => {
         const en = n.slice(1), ca = NOM_CA[en];
         const princ = n === "/" ? "/" : ":" + (idioma === "ca" && ca ? ca : en), alt = n === "/" ? "" : ":" + (idioma === "ca" ? en : ca || "");
         const exl = exempleRef(ex, idioma);
@@ -479,7 +479,7 @@
       let n = 0;
       $$(".fn", llista).forEach((f) => { const ok = !q || f.dataset.cerca.includes(q); f.hidden = !ok; if (ok) n++; });
       $$(".ref-grup", llista).forEach((s) => { s.hidden = !$$(".fn", s).some((f) => !f.hidden); });
-      compte.textContent = `${n} funcions`;
+      compte.textContent = `${n} ordres`;
     }
     input.addEventListener("input", filtra);
     document.addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); } });
